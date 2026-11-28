@@ -1,0 +1,306 @@
+/* ==========================================================================
+   02. Hero — первый экран, слайдер
+   Кадры сменяются наплывом с медленным приближением; заголовок H1
+   и большой логотип статичны. Линия над заголовком — индикатор
+   прогресса: каждый сегмент — кнопка перехода к слайду.
+   ========================================================================== */
+
+.hero {
+  --slide-duration: 7s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100svh;
+  min-height: calc(var(--px) * 640);
+  padding: calc(var(--px) * 100) var(--padding-container) var(--padding-container);
+  overflow: hidden;
+  background-color: var(--c-night);
+  color: var(--c-white);
+  touch-action: pan-y; /* горизонтальный свайп обрабатывает слайдер */
+}
+
+/* --- Кадры --- */
+.hero__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero__slide.is-active {
+  opacity: 1;
+}
+
+.hero__media {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--pos-d, 50% 50%);
+  transform: scale(1.06);
+  transition: transform calc(var(--slide-duration) + 1.2s) linear;
+}
+.hero__slide.is-active .hero__media {
+  transform: scale(1);
+}
+
+/* Слой читаемости: затемняет зоны под шапкой, заголовком и логотипом */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(2, 10, 28, 0.55) 0%,
+      rgba(2, 10, 28, 0.15) 22%,
+      rgba(2, 10, 28, 0.5) 40%,
+      rgba(2, 10, 28, 0.74) 58%,
+      rgba(2, 10, 28, 0.9) 100%);
+}
+
+/* --- Строка 1: индикатор, подпись, H1 --- */
+.hero__row1 {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  margin-bottom: calc(var(--px) * 150);
+  padding-top: calc(var(--px) * 30);
+}
+
+.hero__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: calc(var(--px) * 6);
+  transform: translateY(-50%);
+}
+
+.hero__dot {
+  position: relative;
+  flex: 1 1 0;
+  height: max(24px, calc(var(--px) * 24));
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.hero__dot::before,
+.hero__dot-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+}
+.hero__dot::before {
+  height: 1px;
+  background-color: var(--c-line-light);
+  transition: background-color var(--t-fast);
+}
+.hero__dot:hover::before {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+.hero__dot-fill {
+  height: 2px;
+  margin-top: -0.5px;
+  background-color: var(--c-white);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hero__dot.is-done .hero__dot-fill {
+  transform: scaleX(1);
+}
+.hero__dot.is-active .hero__dot-fill {
+  animation: hero-progress var(--slide-duration) linear forwards;
+}
+.hero.is-paused .hero__dot.is-active .hero__dot-fill {
+  animation-play-state: paused;
+}
+/* Автопрокрутка выключена (действие пользователя или reduced motion) */
+.hero.is-static .hero__dot.is-active .hero__dot-fill {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero__row1-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 1.2em;
+  align-self: start;
+}
+.hero__count {
+  font-variant-numeric: tabular-nums;
+}
+.hero__caption {
+  max-width: 24em;
+  opacity: 0.8;
+  transition: opacity var(--t-fast);
+}
+.hero__caption.is-changing {
+  opacity: 0;
+}
+
+.hero__title {
+  max-width: 21em;
+  text-wrap: balance;
+}
+
+/* --- Строка 2: логотип и управление --- */
+.hero__row2 {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+}
+
+.hero__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.hero__row2-button {
+  display: flex;
+  align-self: flex-end;
+  justify-self: end;
+  gap: calc(var(--px) * 8);
+}
+
+.hero__ctrl,
+.hero__down {
+  display: grid;
+  place-items: center;
+  width: calc(var(--px) * 38);
+  height: calc(var(--px) * 38);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  transition: opacity var(--t-fast), background-color var(--t-fast);
+}
+.hero__ctrl {
+  position: relative;
+}
+.hero__ctrl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.2;
+}
+.hero__ctrl .i-chevrons {
+  width: calc(var(--px) * 10);
+  height: calc(var(--px) * 10);
+}
+.hero__ctrl_prev .i-chevrons {
+  transform: scaleX(-1);
+}
+.hero__down svg {
+  width: 100%;
+  height: 100%;
+}
+.hero__ctrl:hover,
+.hero__down:hover {
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+.hero__ctrl::before { transition: opacity var(--t-fast); }
+.hero__ctrl:hover::before { opacity: 0; }
+.hero__down rect { transition: stroke-opacity var(--t-fast); }
+.hero__down:hover rect { stroke-opacity: 0; }
+
+@media (max-width: 1399.98px) {
+  .hero__ctrl,
+  .hero__down {
+    width: calc(var(--px) * 30);
+    height: calc(var(--px) * 30);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .hero__row1 {
+    padding-top: calc(var(--px) * 20);
+    margin-bottom: calc(var(--px) * 120);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .hero__row1 {
+    grid-template-columns: 9fr 3fr;
+    padding-top: calc(var(--px) * 25);
+    margin-bottom: calc(var(--px) * 180);
+  }
+  .hero__row1-title {
+    grid-column: 1 / -1;
+    margin-bottom: calc(var(--px) * 10);
+  }
+  .hero__row2 {
+    grid-template-columns: 1fr;
+  }
+  .hero__row2-button {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero__media {
+    object-position: var(--pos-m, 50% 50%);
+  }
+  .hero__scrim {
+    background:
+      linear-gradient(180deg,
+        rgba(2, 10, 28, 0.6) 0%,
+        rgba(2, 10, 28, 0.15) 20%,
+        rgba(2, 10, 28, 0.45) 45%,
+        rgba(2, 10, 28, 0.85) 62%,
+        rgba(2, 10, 28, 0.92) 100%);
+  }
+  .hero__row1 {
+    grid-template-columns: 1fr;
+    padding-top: calc(var(--px) * 15);
+    margin-bottom: calc(var(--px) * 120);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    min-height: calc(var(--px) * 560);
+  }
+  .hero__row1 {
+    margin-bottom: calc(var(--px) * 60);
+  }
+  .hero__row1-title {
+    font-size: calc(13 * var(--px));
+  }
+}
+
+/* Reduced motion: без приближения и автопрокрутки, короткий наплыв */
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide {
+    transition: opacity 0.2s linear !important;
+    transition-duration: 0.2s !important;
+  }
+  .hero__media,
+  .hero__slide.is-active .hero__media {
+    transform: none;
+  }
+}

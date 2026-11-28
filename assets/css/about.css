@@ -1,0 +1,319 @@
+/* ==========================================================================
+   03. О компании — по референсу vk-ing.ru (about-overview)
+   Сетка 40 полуколонок (= 20 колонок референса):
+   заголовок слева, текст с 6,5 колонки шириной 6 колонок,
+   подпись и ссылка — справа внизу с отступом в одну колонку.
+   ========================================================================== */
+
+.about {
+  --cols: 40;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: start;
+  padding: calc(var(--px) * 53) var(--padding-container) calc(var(--px) * 147);
+  color: var(--c-ink);
+}
+
+.about__title {
+  grid-column: 1 / 13;
+  font-weight: 400;
+  font-size: calc(var(--px) * 54);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.about__center {
+  grid-column: 14 / 26;
+  padding-top: calc(var(--px) * 60);
+}
+
+.about__lead,
+.about__text {
+  font-size: calc(var(--px) * 28);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.about__text {
+  margin-top: calc(var(--px) * 120);
+  color: rgba(12, 11, 11, 0.6);
+}
+
+.about__right {
+  grid-column: 33 / 39;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.about__mark {
+  max-width: 14em;
+  margin-bottom: calc(var(--px) * 53);
+  font-size: calc(var(--px) * 16);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--c-blue);
+}
+
+/* --- Декор: инженерная схема криогенного резервуара --- */
+.about__title,
+.about__center,
+.about__right,
+.about__deco {
+  grid-row: 1;
+}
+
+.about__deco {
+  grid-column: 28 / 41;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--px) * 10);
+  overflow: visible;
+  color: var(--c-blue);
+  pointer-events: none;
+}
+
+.deco-line {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-opacity: 0.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s);
+}
+.deco-thin {
+  stroke-width: 0.8;
+  stroke-opacity: 0.45;
+}
+.deco-axis {
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 14 4 2 4;
+}
+.deco-fill {
+  fill: currentColor;
+  fill-opacity: 0.07;
+}
+.deco-dot {
+  fill: currentColor;
+}
+.deco-text {
+  fill: currentColor;
+  font-family: var(--font);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.deco-muted {
+  fill-opacity: 0.55;
+}
+.deco-fade {
+  opacity: 0;
+  transition: opacity 0.8s ease 1.4s;
+}
+
+[data-reveal-draw].is-revealed .deco-line {
+  stroke-dashoffset: 0;
+}
+[data-reveal-draw].is-revealed .deco-fade {
+  opacity: 1;
+}
+
+html:not(.js) .deco-line { stroke-dashoffset: 0; }
+html:not(.js) .deco-fade { opacity: 1; }
+
+/* Ссылка с квадратной кнопкой-стрелкой */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--px) * 20);
+  font-size: calc(var(--px) * 16);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+
+.arrow-link__chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--px) * 45);
+  height: calc(var(--px) * 35);
+  min-width: 34px;
+  min-height: 26px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--c-blue);
+  color: var(--c-white);
+}
+.arrow-link__chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--c-red);
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.25, 0, 1);
+}
+.arrow-link__chip svg {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  transition: color 0.4s cubic-bezier(0.25, 0.25, 0, 1);
+}
+.arrow-link:hover .arrow-link__chip::before,
+.arrow-link:focus-visible .arrow-link__chip::before {
+  transform: translateY(0);
+}
+
+/* --- Анимация текста: буквы поднимаются на 5px с задержкой 10 мс --- */
+.split__word {
+  display: inline-block;
+  white-space: pre;
+}
+.split__char {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translateY(5px);
+  transition-property: opacity, transform;
+  transition-duration: 0.1s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: calc(var(--line-delay, 0s) + var(--i, 0) * 10ms);
+}
+.is-revealed .split__char {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.2, 0.65, 0.3, 0.9);
+}
+
+
+/* Без JS текст виден сразу */
+html:not(.js) .split__char {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Планшет: 10 колонок референса = 20 полуколонок --- */
+@media (max-width: 1199.98px) {
+  .about {
+    --cols: 20;
+    padding-top: calc(var(--px) * 43);
+    padding-bottom: calc(var(--px) * 67);
+  }
+  .about__title {
+    grid-column: 1 / -1;
+    font-size: calc(var(--px) * 50);
+  }
+  .about__center {
+    grid-column: 3 / 13;
+    padding-top: calc(var(--px) * 85);
+  }
+  .about__right {
+    grid-column: 7 / 15;
+    align-items: flex-start;
+    padding-top: calc(var(--px) * 90);
+  }
+  .about__mark {
+    text-align: left;
+  }
+  .about__title { grid-row: 1; }
+  .about__center { grid-row: 2; }
+  .about__deco {
+    grid-row: 2;
+    grid-column: 14 / 21;
+    margin-top: calc(var(--px) * 100);
+  }
+  .about__right { grid-row: 3; }
+}
+
+@media (max-width: 1023.98px) {
+  .about__title { font-size: calc(var(--px) * 40); }
+  .about__lead,
+  .about__text { font-size: calc(var(--px) * 22); }
+  .about__mark,
+  .arrow-link { font-size: calc(var(--px) * 13); }
+  .about__center { grid-column: 3 / 15; }
+  .about__deco { grid-column: 15 / 21; }
+}
+
+/* --- Телефон: 6 колонок референса = 12 полуколонок --- */
+@media (max-width: 767.98px) {
+  .about {
+    --cols: 12;
+    padding-top: calc(var(--px) * 32);
+    padding-bottom: calc(var(--px) * 50);
+  }
+  .about__title { font-size: calc(var(--px) * 34); }
+  .about__center {
+    grid-column: 1 / -1;
+    padding-top: calc(var(--px) * 60);
+  }
+  .about__lead,
+  .about__text { font-size: calc(var(--px) * 20); }
+  .about__text { margin-top: calc(var(--px) * 60); }
+  .about__right {
+    grid-column: 3 / -1;
+    grid-row: 4;
+    padding-top: calc(var(--px) * 60);
+  }
+  .about__center { grid-row: 3; }
+  .about__deco {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: calc(var(--px) * 40);
+  }
+  .about__mark { margin-bottom: calc(var(--px) * 24); }
+}
+
+@media (max-width: 575.98px) {
+  .about__title { font-size: calc(var(--px) * 30); }
+  .about__lead,
+  .about__text { font-size: calc(var(--px) * 19); }
+  .about__mark,
+  .arrow-link { font-size: calc(var(--px) * 12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split__char {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Подписи схемы крупнее на узких экранах (размер в единицах viewBox) */
+@media (max-width: 1199.98px) {
+  .deco-text { font-size: 22px; }
+}
+@media (max-width: 767.98px) {
+  .deco-text { font-size: 25px; }
+}
+
+/* --- Страница «О компании»: шкала регазификации (маркер проходит от жидкости к газу) --- */
+.deco-marker {
+  transform: translateX(0);
+  transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1) 1.4s;
+}
+[data-reveal-draw].is-revealed .deco-marker {
+  transform: translateX(var(--marker-shift, 0px));
+}
+.deco-red {
+  stroke: var(--c-red);
+  stroke-opacity: 1;
+}
+.deco-red-fill {
+  fill: var(--c-red);
+}
+@media (prefers-reduced-motion: reduce) {
+  .deco-marker { transition: none; }
+}

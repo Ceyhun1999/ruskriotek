@@ -1,0 +1,113 @@
+/* ==========================================================================
+   РУСКРИОТЭК — дизайн-токены
+   Масштабирование по референсу: 1px макета = var(--px).
+   Макеты: 1920 / 1400 / 1024 / 768 / 375.
+   ========================================================================== */
+
+:root {
+  /* --- Шкала --- */
+  --px: calc(100vw / 1920);
+  --padding-container: calc(var(--px) * 40);
+  --grid-gap: calc(var(--px) * 20);
+  --border-radius: calc(var(--px) * 5);
+  --head-height: calc(var(--px) * 96);
+
+  /* --- Цвета бренда (из векторного логотипа) --- */
+  --c-blue: #003079;
+  --c-red: #e5020f;
+  --c-white: #ffffff;
+
+  /* --- Нейтральные --- */
+  --c-frost: #e8ebec;          /* фон страницы, «иней» */
+  --c-ink: #0c0b0b;            /* основной текст на светлом */
+  --c-night: #020a1c;          /* база тёмных экранов под медиа */
+  --c-steel: #808080;          /* второстепенный текст */
+  --c-line-dark: rgba(12, 11, 11, 0.2);
+  --c-line-light: rgba(255, 255, 255, 0.5);
+
+  /* --- Шрифт --- */
+  --font: "Onest", Arial, Helvetica, sans-serif;
+
+  /* --- Движение --- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.3s;
+  --t-slow: 0.5s;
+
+  /* --- Слои --- */
+  --z-menu: 70;
+  --z-header: 100;
+}
+
+@media (max-width: 1399.98px) {
+  :root {
+    --px: calc(100vw / 1400);
+    --padding-container: calc(var(--px) * 30);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --px: calc(100vw / 1024);
+    --padding-container: calc(var(--px) * 20);
+    --head-height: calc(var(--px) * 64);
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --px: calc(100vw / 768);
+  }
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --px: calc(100vw / 375);
+  }
+}
+
+/* --- Типографическая шкала --- */
+.h1 {
+  font-weight: 600;
+  font-size: calc(120 * var(--px));
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.h2 {
+  font-weight: 600;
+  font-size: calc(64 * var(--px));
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-weight: 600;
+  font-size: calc(42 * var(--px));
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.p1 {
+  font-weight: 400;
+  font-size: calc(18 * var(--px));
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 1399.98px) {
+  .h1 { font-size: calc(85 * var(--px)); }
+  .h2 { font-size: calc(45 * var(--px)); }
+  .h3 { font-size: calc(36 * var(--px)); }
+  .p1 { font-size: calc(16 * var(--px)); }
+}
+@media (max-width: 1199.98px) {
+  .h1 { font-size: calc(64 * var(--px)); }
+  .h3 { font-size: calc(30 * var(--px)); }
+  .p1 { font-size: calc(14 * var(--px)); }
+}
+@media (max-width: 1023.98px) {
+  .h1 { font-size: calc(54 * var(--px)); }
+  .h2 { font-size: calc(32 * var(--px)); }
+}
+@media (max-width: 767.98px) {
+  .h1 { font-size: calc(42 * var(--px)); }
+  .h2 { font-size: calc(28 * var(--px)); }
+  .h3 { font-size: calc(20 * var(--px)); }
+}

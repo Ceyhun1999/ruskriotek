@@ -1,0 +1,383 @@
+/* ==========================================================================
+   05. Без капитальных затрат — информационный блок
+   08. Наши преимущества
+   Оба по референсу nrgoline.ru (about-section, advantages-section).
+   ========================================================================== */
+
+/* ---------- 05. Информационный блок ---------- */
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 187);
+  padding: calc(var(--px) * 133) var(--padding-container);
+  background-color: #cdd3d9;
+  color: var(--c-ink);
+}
+
+.offer__header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 8);
+}
+
+.offer__title {
+  max-width: 28ch;
+  font-size: calc(var(--px) * 66);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Фирменный зигзаг — прорисовывается при появлении */
+.zigzag {
+  width: calc(var(--px) * 101);
+  min-width: 60px;
+  height: auto;
+  aspect-ratio: 76 / 44;
+  color: var(--c-red);
+}
+.zigzag path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.5s;
+}
+.is-revealed .zigzag path,
+html:not(.js) .zigzag path {
+  stroke-dashoffset: 0;
+}
+
+.offer {
+  position: relative;
+}
+
+/* Угловые метки чертёжной рамки */
+.offer::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--px) * 32);
+  height: calc(var(--px) * 32);
+  min-width: 16px;
+  min-height: 16px;
+  border-color: rgba(12, 11, 11, 0.35);
+  border-style: solid;
+  pointer-events: none;
+}
+.offer::after {
+  bottom: calc(var(--padding-container) / 2);
+  left: calc(var(--padding-container) / 2);
+  border-width: 0 0 1px 1px;
+}
+
+.offer__info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--grid-gap);
+}
+
+/* Крупная контурная температура — справа напротив заголовка */
+.offer__temp {
+  position: absolute;
+  top: calc(var(--px) * 133);
+  right: var(--padding-container);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--px) * 12);
+  pointer-events: none;
+}
+.offer__temp-value {
+  font-size: calc(var(--px) * 150);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0, 48, 121, 0.55);
+}
+.offer__temp-label {
+  max-width: 16em;
+  font-size: max(12px, calc(var(--px) * 16));
+  line-height: 1.3;
+  text-align: right;
+  color: var(--c-blue);
+}
+
+/* Схема цепочки газоснабжения */
+.offer__scheme {
+  width: 100%;
+  max-width: calc(var(--px) * 900);
+  height: auto;
+  overflow: visible;
+  color: var(--c-ink);
+}
+.offer__scheme .deco-line {
+  stroke-opacity: 0.55;
+}
+.offer__scheme .deco-text {
+  font-size: 15px;
+  fill-opacity: 0.7;
+}
+.deco-flow {
+  fill: none;
+  stroke: var(--c-red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1s;
+}
+[data-reveal-draw].is-revealed .deco-flow,
+html:not(.js) .deco-flow {
+  stroke-dashoffset: 0;
+}
+
+.offer__text {
+  max-width: 65ch;
+  padding-left: calc(var(--grid-gap) / 2);
+  font-size: max(14px, calc(var(--px) * 19));
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- 08. Преимущества ---------- */
+.advantages {
+  padding: calc(var(--px) * 173) var(--padding-container) calc(var(--px) * 53);
+  background-color: var(--c-night);
+  color: var(--c-white);
+}
+
+.advantages__title {
+  max-width: 15.42ch;
+  font-size: calc(var(--px) * 66);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.advantages__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--px) * 16);
+  margin: 0;
+  padding: calc(var(--px) * 93) 0 calc(var(--px) * 53);
+  list-style: none;
+}
+
+.advantages__item {
+  display: flex;
+}
+
+.adv-card {
+  --adv-gap: calc(var(--px) * 207);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 27);
+  width: 100%;
+  min-height: calc(var(--px) * 701);
+  padding: calc(var(--px) * 32);
+  overflow: hidden;
+  background-color: #0e1b33;
+}
+
+.adv-card__num {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(var(--px) * 53);
+  min-width: 36px;
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--c-red);
+}
+
+.num-icon circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.num-icon text {
+  fill: currentColor;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.adv-card__title {
+  position: relative;
+  z-index: 1;
+  max-width: 20ch;
+  margin-top: var(--adv-gap);
+  font-size: calc(var(--px) * 31);
+  font-weight: 500;
+  line-height: 1.05;
+  transition: color 0.25s cubic-bezier(0.25, 0.25, 0, 1) 0.15s;
+}
+
+.adv-card__text {
+  position: relative;
+  z-index: 1;
+  max-width: 38ch;
+  margin-top: auto;
+  color: #c4ccd8;
+  font-size: max(14px, calc(var(--px) * 19));
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  transition: color 0.25s cubic-bezier(0.25, 0.25, 0, 1) 0.4s;
+}
+
+/* Наведение: светлая подложка поднимается снизу, сверху «падает» крупный номер */
+.adv-card__hover {
+  display: none;
+  position: absolute;
+  inset: 1px 0 0 0;
+  overflow: hidden;
+  background-color: #cdd3d9;
+  transform: translateY(100%);
+  transition: transform 1s cubic-bezier(0.25, 0.25, 0, 1);
+}
+.adv-card__hover .num-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--c-red);
+  transform: translate(30%, -17%) translateY(-50%);
+  transition: transform 1s cubic-bezier(0.25, 0.25, 0, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .adv-card__hover { display: block; }
+  .adv-card:hover .adv-card__hover {
+    transform: translateY(0);
+  }
+  .adv-card:hover .adv-card__hover .num-icon {
+    transform: translate(30%, -17%);
+  }
+  .adv-card:hover .adv-card__title {
+    color: var(--c-ink);
+  }
+  .adv-card:hover .adv-card__text {
+    color: var(--c-ink);
+    transition-delay: 0s;
+  }
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1399.98px) {
+  .offer { gap: calc(var(--px) * 124); }
+  .adv-card {
+    --adv-gap: calc(var(--px) * 157);
+    min-height: 0;
+    padding: calc(var(--px) * 21);
+  }
+  .adv-card__title { max-width: none; }
+}
+
+@media (max-width: 1399.98px) {
+  .offer__temp {
+    position: static;
+    align-self: flex-end;
+    margin-top: calc(var(--px) * -40);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .offer__title { max-width: 100%; }
+  .offer__text {
+    padding-left: 0;
+  }
+  .offer__info {
+    grid-template-columns: 1fr;
+    gap: calc(var(--px) * 48);
+  }
+  .offer__scheme { max-width: 640px; }
+  .offer__temp {
+    align-self: flex-start;
+    align-items: flex-start;
+    margin-top: 0;
+  }
+  .offer__temp-label { text-align: left; }
+  .offer { gap: calc(var(--px) * 40); }
+  .advantages__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .advantages__item { aspect-ratio: 47 / 58; }
+  .adv-card { justify-content: space-between; }
+  .adv-card__title,
+  .adv-card__text { margin-top: 0; }
+  .adv-card__title { font-size: max(18px, calc(var(--px) * 24)); }
+}
+
+@media (max-width: 1023.98px) {
+  .offer__title,
+  .advantages__title { font-size: calc(var(--px) * 50); }
+  .offer { padding-block: calc(var(--px) * 100); }
+  .advantages { padding-top: calc(var(--px) * 120); }
+}
+
+@media (max-width: 767.98px) {
+  .offer__title,
+  .advantages__title { font-size: 32px; }
+  .offer {
+    gap: 58px;
+    padding-block: 80px;
+  }
+  .offer__text { font-size: 15px; }
+  .advantages { padding-top: 80px; }
+  .advantages__list {
+    gap: 12px;
+    padding-top: 32px;
+  }
+  .adv-card__title { font-size: 20px; }
+  .adv-card__text { font-size: 15px; }
+}
+
+@media (max-width: 575.98px) {
+  .advantages__list { grid-template-columns: 1fr; }
+  .advantages__item {
+    aspect-ratio: auto;
+    min-height: 308px;
+  }
+  .adv-card { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zigzag path,
+  .deco-flow { stroke-dashoffset: 0; }
+}
+
+/* Узкие телефоны: длинные слова капсом не должны выходить за экран */
+@media (max-width: 767.98px) {
+  .offer__scheme .deco-text { display: none; }
+  .offer__temp-value { font-size: 21vw; }
+}
+
+@media (max-width: 413.98px) {
+  .offer__title,
+  .advantages__title { font-size: min(32px, 8vw); }
+}
+
+/* --- Страница «О компании»: ледяной кристалл вместо температуры --- */
+.offer__crystal svg {
+  width: calc(var(--px) * 300);
+  min-width: 160px;
+  height: auto;
+  overflow: visible;
+  color: var(--c-blue);
+}
+.offer__crystal .deco-line { stroke-opacity: 0.55; }
+@media (max-width: 767.98px) {
+  .offer__crystal svg { width: 160px; min-width: 0; }
+}
+@media (max-width: 767.98px) {
+  .offer__scheme_labeled .deco-text { display: block; font-size: 26px; }
+}

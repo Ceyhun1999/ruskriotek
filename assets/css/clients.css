@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Кто использует СПГ — по референсу okmedia.az (Referanslar)
+   Сетка 4 плитки в ряд; светлая плитка с логотипом по центру;
+   при наведении под курсором движется мягкое пятно подсветки.
+
+   Отраслевой список (не клиенты): общее пояснение под заголовком.
+   ========================================================================== */
+
+.clients {
+  padding: calc(var(--px) * 160) var(--padding-container) calc(var(--px) * 133);
+}
+
+.clients__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--px) * 24) calc(var(--px) * 40);
+  margin-bottom: calc(var(--px) * 107);
+}
+
+.clients__note {
+  max-width: 46ch;
+  color: rgba(12, 11, 11, 0.65);
+  font-size: max(13px, calc(var(--px) * 17));
+  line-height: 1.35;
+}
+
+.clients__title {
+  font-size: calc(var(--px) * 66);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.clients__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--px) * 27);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.client-tile {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 197 / 88;
+  padding: calc(var(--px) * 24) calc(var(--px) * 32);
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--c-white);
+}
+.client-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    rgba(0, 48, 121, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.client-tile:hover::before {
+  opacity: 1;
+}
+
+.clients__item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 12);
+}
+
+/* Белые версии логотипов — показываем одноцветными тёмными */
+.client-tile img.is-mono {
+  filter: brightness(0);
+}
+
+.client-tile img {
+  position: relative;
+  max-width: 78%;
+  max-height: 62%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 1023.98px) {
+  .clients__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023.98px) {
+  .clients__title { font-size: calc(var(--px) * 50); }
+}
+@media (max-width: 767.98px) {
+  .clients { padding-block: 80px; }
+  .clients__head { margin-bottom: 32px; }
+  .clients__title { font-size: min(32px, 8vw); }
+  .clients__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .client-tile { padding: 14px 18px; }
+}

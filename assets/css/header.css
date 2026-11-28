@@ -1,0 +1,493 @@
+/* ==========================================================================
+   01. Header — шапка сайта
+   Цельная белая панель, всегда зафиксирована: логотип и два
+   выпадающих меню слева, основное меню и «Контакты» справа.
+   ========================================================================== */
+
+.header {
+  --height: var(--head-height);
+  position: fixed;
+  top: calc(var(--padding-container) / 2);
+  left: var(--padding-container);
+  right: var(--padding-container);
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  border-radius: var(--border-radius);
+  background-color: var(--c-white);
+  color: var(--c-ink);
+}
+
+
+/* --- Левая колонка: плашка --- */
+.header__col1 {
+  display: flex;
+  align-items: flex-start;
+}
+
+.header__cat {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--px) * 18);
+  height: var(--height);
+  padding: 0 calc(var(--px) * 18);
+  border-radius: var(--border-radius);
+  background-color: var(--c-white);
+  color: var(--c-ink);
+}
+
+.header__logo {
+  display: flex;
+  border-radius: 2px;
+}
+.header__logo {
+  flex: 0 0 auto;
+}
+.header__logo img {
+  height: calc(var(--px) * 84);
+  width: auto;
+  max-width: none;
+}
+
+.header__separator {
+  width: 1px;
+  height: calc(var(--height) / 2);
+  background-color: var(--c-ink);
+  opacity: 0.2;
+}
+
+.header__cats {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: calc(var(--px) * 18);
+}
+
+.header__cat-iw {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.header__cat-i {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+
+.header__cat-i .i-chevrons {
+  margin-left: 0.25em;
+  color: var(--c-blue);
+  transform: rotate(90deg);
+  transition: transform var(--t-fast) var(--t-fast);
+}
+
+/* --- Выпадающие списки (плитки) --- */
+.header__cat-iw-list {
+  position: absolute;
+  top: calc(100% + var(--px) * 5);
+  left: 0;
+  border-radius: var(--border-radius);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s var(--t-fast), visibility 0.2s var(--t-fast);
+}
+
+/* «Мостик» над списком, чтобы курсор не терял наведение в зазоре */
+.header__cat-iw-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(var(--px) * 8);
+}
+
+.header__cat-iw.is-open .header__cat-iw-list {
+  opacity: 1;
+  visibility: visible;
+  /* задержка нужна только для наведения мышью; с клавиатуры — сразу */
+  transition: opacity 0.2s, visibility 0s;
+}
+.header__cat-iw.is-open .header__cat-i .i-chevrons {
+  transform: rotate(0deg);
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .header__cat-iw:hover .header__cat-iw-list {
+    opacity: 1;
+    visibility: visible;
+  }
+  .header__cat-iw:hover .header__cat-i .i-chevrons {
+    transform: rotate(0deg);
+  }
+}
+
+.header__cat-iw-list_s {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: calc(var(--px) * 5);
+}
+
+.header__cat-iw-list_p {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--px) * 400));
+  gap: calc(var(--px) * 5);
+}
+
+/* Плитка-услуга с инженерной иконкой */
+.header__cat-iw-item-s {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 11vw;
+  aspect-ratio: 22 / 14;
+  padding: calc(var(--px) * 10) calc(var(--px) * 15);
+  border-radius: var(--border-radius);
+  background-color: var(--c-white);
+  color: var(--c-ink);
+}
+
+/* Плитка-направление с изображением справа */
+.header__cat-iw-item-p {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--px) * 10);
+  aspect-ratio: 16 / 6;
+  padding: calc(var(--px) * 10) calc(var(--px) * 10) calc(var(--px) * 10) calc(var(--px) * 15);
+  border-radius: var(--border-radius);
+  background-color: var(--c-white);
+  color: var(--c-ink);
+}
+
+.header__cat-iw-item-p_txt {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.header__cat-iw-item-s .p1,
+.header__cat-iw-item-p .p1 {
+  position: relative;
+  z-index: 2;
+  max-width: 13em;
+}
+
+.header__cat-iw-item-s .i-chevrons,
+.header__cat-iw-item-p .i-chevrons {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--px) * 13);
+  height: calc(var(--px) * 13);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.header__cat-iw-item-s:hover .i-chevrons,
+.header__cat-iw-item-p:hover .i-chevrons,
+.header__cat-iw-item-s:focus-visible .i-chevrons,
+.header__cat-iw-item-p:focus-visible .i-chevrons {
+  transform: translateX(0.25em);
+}
+
+.header__cat-iw-item-s:focus-visible,
+.header__cat-iw-item-p:focus-visible {
+  outline-color: var(--c-blue);
+  outline-offset: -3px;
+}
+
+/* --- Инженерные иконки --- */
+.eng-icon {
+  --flow-c: var(--c-blue);
+  fill: none;
+  stroke: var(--c-blue);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dashoffset: 0;
+}
+
+.header__cat-iw-item-s .eng-icon {
+  position: absolute;
+  right: calc(var(--px) * 10);
+  bottom: calc(var(--px) * 10);
+  width: 36%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.header__cat-iw-item-p_img {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--border-radius);
+  background-color: var(--c-frost);
+}
+.header__cat-iw-item-p_img .eng-icon {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+}
+
+/* Поток газа по трубопроводу — только по наведению/фокусу */
+@keyframes gas-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.header__cat-iw-item-s:hover .eng-icon,
+.header__cat-iw-item-p:hover .eng-icon,
+.header__cat-iw-item-s:focus-visible .eng-icon,
+.header__cat-iw-item-p:focus-visible .eng-icon {
+  --flow-c: var(--c-red);
+  animation: gas-flow 0.9s linear infinite;
+}
+
+/* --- Правая колонка --- */
+.header__col2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--height);
+}
+
+.header__menu {
+  display: flex;
+  gap: calc(var(--px) * 20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__menu a {
+  white-space: nowrap;
+  transition: opacity var(--t-fast);
+}
+.header__menu a:hover {
+  opacity: 0.7;
+}
+
+.header__col2 {
+  padding-right: calc(var(--px) * 12);
+}
+
+.header__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 25);
+  height: calc(var(--height) - var(--px) * 24);
+  padding: 0 calc(var(--px) * 30);
+  border-radius: var(--border-radius);
+  transition: background-color var(--t-fast) ease-in-out, color var(--t-fast) ease-in-out;
+}
+.header__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid;
+  border-radius: var(--border-radius);
+  opacity: 0.2;
+  transition: opacity var(--t-fast);
+}
+.header__btn .i-chevrons {
+  transition: transform var(--t-fast) var(--t-fast);
+}
+.header__btn:hover {
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+.header__btn:hover::before {
+  opacity: 0;
+}
+.header__btn:hover .i-chevrons {
+  transform: translateX(0.2em);
+}
+
+/* После начала прокрутки — красная кнопка */
+.header.is-scrolled .header__btn {
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+.header.is-scrolled .header__btn::before {
+  opacity: 0;
+}
+.header.is-scrolled .header__btn:hover {
+  background-color: #c4020d;
+}
+
+/* Кнопка мобильного меню */
+.header__btn-menu {
+  display: none;
+  align-items: center;
+  gap: calc(var(--px) * 10);
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--border-radius);
+}
+.header__btn-menu svg {
+  height: calc(var(--height) - var(--px) * 14);
+  width: auto;
+}
+.header__btn-menu rect {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform var(--t-fast) var(--t-fast);
+}
+.header__btn-menu[aria-expanded="true"] rect:nth-of-type(2) {
+  transform: translateY(550%) rotate(45deg);
+}
+.header__btn-menu[aria-expanded="true"] rect:nth-of-type(3) {
+  transform: translateY(-550%) rotate(-45deg);
+}
+
+/* --- Планшет и телефон --- */
+@media (max-width: 1399.98px) {
+  .header__logo img { height: calc(var(--px) * 76); }
+  .header__cat-iw-item-s { width: 13vw; }
+  .header__cat-iw-list_p { grid-template-columns: repeat(2, calc(var(--px) * 360)); }
+}
+
+/* Узкий десктоп: плашка по содержимому, меню прижато к «Контактам» */
+@media (min-width: 1024px) and (max-width: 1399.98px) {
+  .header { grid-template-columns: auto 1fr; }
+  .header__col2 {
+    justify-content: flex-end;
+    gap: calc(var(--px) * 40);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .header__cat { padding: 0 calc(var(--px) * 10); }
+  .header__logo img { height: calc(var(--px) * 56); }
+  .header__separator,
+  .header__cats,
+  .header__menu,
+  .header__btn {
+    display: none;
+  }
+  .header__col2 { justify-content: flex-end; }
+  .header__btn-menu { display: flex; }
+}
+
+@media (max-width: 575.98px) {
+  .header__logo img { height: calc(var(--px) * 54); }
+}
+
+/* ==========================================================================
+   Мобильное меню
+   ========================================================================== */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 10);
+  height: 100dvh;
+  padding: calc(var(--px) * 100) var(--padding-container) var(--padding-container);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--c-frost);
+  color: var(--c-ink);
+  opacity: 0;
+  transform: translateX(4%);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.menu[hidden] {
+  display: none;
+}
+.menu.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 10);
+}
+
+.menu__item {
+  border-radius: var(--border-radius);
+  background-color: var(--c-white);
+}
+
+.menu__tit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--px) * 10);
+  width: 100%;
+  padding: calc(var(--px) * 20);
+  border: 0;
+  border-radius: var(--border-radius);
+  text-align: left;
+}
+.menu__item_acc .menu__tit {
+  background: none;
+}
+.menu__tit .i-chevrons {
+  width: calc(var(--px) * 12);
+  height: calc(var(--px) * 12);
+  opacity: 0.3;
+}
+.menu__item_acc .menu__tit .i-chevrons {
+  color: var(--c-blue);
+  opacity: 1;
+  transform: rotate(90deg);
+  transition: transform var(--t-fast);
+}
+.menu__item_acc .menu__tit[aria-expanded="true"] .i-chevrons {
+  transform: rotate(-90deg);
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(calc(var(--px) * -6));
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.menu__list[hidden] {
+  display: none;
+}
+.menu__list.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.menu__list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--px) * 10);
+  padding: calc(var(--px) * 15) calc(var(--px) * 20);
+  border-top: 1px solid var(--c-line-dark);
+}
+.menu__list-item .i-chevrons {
+  width: calc(var(--px) * 10);
+  height: calc(var(--px) * 10);
+  opacity: 0.4;
+}
+
+.menu__footer {
+  margin-top: auto;
+  padding-top: calc(var(--px) * 30);
+  color: var(--c-steel);
+}
+
+@media (min-width: 1024px) {
+  .menu {
+    display: none !important;
+  }
+}
