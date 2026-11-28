@@ -308,3 +308,182 @@
   .news-card__media img { transform: none !important; }
   .news-card__icon svg { animation: none !important; }
 }
+
+/* ==========================================================================
+   Страница «Статьи» — по референсу rivs.ru/press-center/novosti/
+   Вкладки рубрик с красным подчёркиванием; список, одна статья в строке:
+   заголовок, анонс, рубрика и кнопка-стрелка слева, фото справа.
+   ========================================================================== */
+.articles {
+  padding: 0 var(--padding-container) calc(var(--px) * 80);
+}
+
+.articles__tabs {
+  display: flex;
+  gap: calc(var(--px) * 32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(12, 11, 11, 0.15);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.articles__tabs::-webkit-scrollbar { display: none; }
+
+.articles__tab {
+  position: relative;
+  padding: calc(var(--px) * 40) 0;
+  border: 0;
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: max(14px, calc(var(--px) * 24));
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--t-fast);
+}
+.articles__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--c-red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--t-fast) cubic-bezier(0.33, 1, 0.68, 1);
+}
+.articles__tab[aria-pressed="true"] { color: var(--c-red); }
+.articles__tab[aria-pressed="true"]::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .articles__tab:hover { color: var(--c-red); }
+}
+.articles__tab:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+.articles__list {
+  margin: calc(var(--px) * 32) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.articles__item + .articles__item { margin-top: -1px; }
+.articles__item[hidden] { display: none; }
+
+.article-row {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  gap: calc(var(--px) * 32);
+  padding: calc(var(--px) * 32);
+  border: 1px solid rgba(12, 11, 11, 0.15);
+  transition: border-color 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.article-row:hover,
+.article-row:focus-visible {
+  z-index: 1;
+  border-color: var(--c-red);
+}
+.article-row:focus-visible { outline: none; }
+
+.article-row__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--px) * 24);
+  flex: 1;
+  min-width: 0;
+}
+
+.article-row__title {
+  max-width: 22em;
+  font-size: calc(var(--px) * 48);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.article-row__text {
+  max-width: 46em;
+  margin-top: calc(var(--px) * 20);
+  color: rgba(12, 11, 11, 0.62);
+  font-size: max(14px, calc(var(--px) * 20));
+  line-height: 1.5;
+}
+
+.article-row__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.article-row__rubric {
+  color: var(--c-blue);
+  font-size: max(12px, calc(var(--px) * 16));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.article-row__icon {
+  width: calc(var(--px) * 60);
+  height: calc(var(--px) * 60);
+}
+
+.article-row__media {
+  flex: 0 0 auto;
+  width: calc(var(--px) * 449);
+  aspect-ratio: 680 / 530;
+  overflow: hidden;
+  background-color: #dfe3e8;
+}
+.article-row__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.article-row:hover .article-row__media img { transform: scale(1.1); }
+
+/* Иконка-стрелка: те же состояния, что у карточки на главной */
+.article-row:hover .news-card__icon,
+.article-row:focus-visible .news-card__icon { color: var(--c-white); }
+.article-row:hover .news-card__icon::before,
+.article-row:focus-visible .news-card__icon::before { transform: scaleX(0); }
+.article-row:hover .news-card__icon svg { animation: arrow-restart 0.6s ease forwards; }
+
+@media (max-width: 1023.98px) {
+  .article-row__title { font-size: calc(var(--px) * 40); }
+  .article-row__media { width: 38%; }
+}
+
+/* Телефон: фото сверху, текст под ним */
+@media (max-width: 767.98px) {
+  .articles { padding-bottom: 24px; }
+  .articles__tabs { gap: 20px; }
+  .articles__tab { padding: 16px 0; font-size: 15px; }
+  .articles__list { margin-top: 20px; }
+  .article-row {
+    flex-direction: column-reverse;
+    gap: 16px;
+    padding: 12px 12px 16px;
+  }
+  .article-row__media { width: 100%; }
+  .article-row__title { font-size: min(22px, 6vw); }
+  .article-row__text { margin-top: 10px; font-size: 14px; }
+  .article-row__body { gap: 16px; }
+  .article-row__rubric { font-size: 12px; }
+  .article-row__icon { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-row__media img { transform: none !important; }
+  .article-row .news-card__icon svg { animation: none !important; }
+}

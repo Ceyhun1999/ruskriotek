@@ -257,3 +257,171 @@ html:not(.js) [data-reveal-slide] {
   .breadcrumbs__item { font-size: 11px; }
   .page-top__media { margin-top: 20px; aspect-ratio: 16 / 9; }
 }
+
+/* ==========================================================================
+   Страница «Вопросы» — по референсу mtt-hr.ru (аккордеон FAQ)
+   Строка в рамке 1px: крупный вопрос капсом слева, квадратная колонка
+   со стрелкой справа. Открытый пункт — красная рамка, красный квадрат,
+   белая стрелка повёрнута на 180°.
+   ========================================================================== */
+.faq {
+  padding: calc(var(--px) * 64) var(--padding-container) calc(var(--px) * 80);
+}
+
+.faq__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-item {
+  --faq-line: rgba(12, 11, 11, 0.15);
+  position: relative;
+  border: 1px solid var(--faq-line);
+  transition: border-color var(--t-slow) cubic-bezier(0.33, 1, 0.68, 1);
+}
+.faq-item + .faq-item {
+  margin-top: -1px;
+}
+.faq-item.is-open {
+  z-index: 1;
+  border-color: var(--c-red);
+}
+
+.faq-item__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.faq-item__head {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-item__head:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: -2px;
+}
+
+.faq-item__title {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: calc(var(--px) * 80) calc(var(--px) * 40) calc(var(--px) * 80) calc(var(--px) * 80);
+  font-size: calc(var(--px) * 37);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transition: color var(--t-fast);
+}
+@media (hover: hover) {
+  .faq-item__head:hover .faq-item__title {
+    color: var(--c-red);
+  }
+}
+
+.faq-item__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: calc(var(--px) * 205);
+  min-height: calc(var(--px) * 205);
+  border-left: 1px solid var(--faq-line);
+  transition: background-color var(--t-slow) cubic-bezier(0.33, 1, 0.68, 1),
+    border-color var(--t-slow) cubic-bezier(0.33, 1, 0.68, 1);
+}
+.faq-item__svg {
+  width: calc(var(--px) * 37);
+  height: calc(var(--px) * 37);
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 1px;
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1), stroke var(--t-slow);
+}
+.faq-item.is-open .faq-item__icon {
+  border-color: var(--c-red);
+  background-color: var(--c-red);
+}
+.faq-item.is-open .faq-item__svg {
+  transform: rotate(180deg);
+  stroke: var(--c-white);
+}
+
+.faq-item__body {
+  border-top: 1px solid var(--faq-line);
+}
+.faq-item__text {
+  padding: calc(var(--px) * 80) calc(var(--px) * 297);
+  font-size: max(15px, calc(var(--px) * 24));
+  font-weight: 500;
+  line-height: 1.6;
+}
+.faq-item__text p {
+  max-width: 70ch;
+}
+.faq-item__text p + p {
+  margin-top: 1em;
+}
+.faq-item__text a {
+  color: var(--c-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.faq-item__text a:hover {
+  color: var(--c-red);
+}
+.faq-item.is-open .faq-item__text {
+  animation: faq-in 0.35s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Планшет и телефон: компактная строка, как у референса до 1279px */
+@media (max-width: 1279.98px) {
+  .faq { padding-block: 40px 32px; }
+  .faq-item__title {
+    padding: 16px 20px;
+    font-size: clamp(15px, 2.2vw, 22px);
+  }
+  .faq-item__icon {
+    width: 56px;
+    min-height: 64px;
+  }
+  .faq-item__svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.5px;
+  }
+  .faq-item__text {
+    padding: 20px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 575.98px) {
+  .faq { padding-block: 24px 24px; }
+  .faq-item__title {
+    padding: 14px 16px;
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  .faq-item__icon { width: 48px; }
+  .faq-item__text { padding: 16px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item.is-open .faq-item__text { animation: none; }
+  .faq-item__svg { transition: none; }
+}

@@ -1,5 +1,28 @@
 /* Лента блога: стрелки прокручивают на одну карточку, состояние кнопок
    следует за позицией прокрутки (свайп и колесо — нативные). */
+/* Страница «Статьи»: фильтр по рубрикам */
+(() => {
+  const list = document.querySelector("[data-articles]");
+  if (!list) return;
+  const tabs = document.querySelectorAll(".articles__tab");
+  const items = list.querySelectorAll(".articles__item");
+  const status = document.querySelector("[data-articles-status]");
+
+  tabs.forEach((tab) =>
+    tab.addEventListener("click", () => {
+      const rubric = tab.dataset.rubric;
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      let shown = 0;
+      items.forEach((item) => {
+        const show = !rubric || item.dataset.rubric === rubric;
+        item.hidden = !show;
+        if (show) shown += 1;
+      });
+      if (status) status.textContent = `Показано статей: ${shown}`;
+    })
+  );
+})();
+
 (() => {
   const track = document.querySelector("[data-blog-track]");
   if (!track) return;

@@ -43,6 +43,18 @@
     });
   }
 
+  // Страница «Вопросы»: аккордеон, пункты открываются независимо
+  document.querySelectorAll("[data-faq-item]").forEach((item) => {
+    const head = item.querySelector(".faq-item__head");
+    const body = item.querySelector(".faq-item__body");
+    head.addEventListener("click", () => {
+      const open = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", open);
+      head.setAttribute("aria-expanded", String(open));
+      body.hidden = !open;
+    });
+  });
+
   // Наверх
   document.querySelectorAll("[data-scroll-top]").forEach((btn) =>
     btn.addEventListener("click", () =>
