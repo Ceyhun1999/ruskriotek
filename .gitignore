@@ -7,3 +7,5 @@ assets/img/source/
 *.pdf
 # Рабочие задания для Codex
 docs/
+# Рабочий документ с текстами заказчика
+service.txt

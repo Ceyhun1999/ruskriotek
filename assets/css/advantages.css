@@ -381,3 +381,15 @@ html:not(.js) .deco-flow {
 @media (max-width: 767.98px) {
   .offer__scheme_labeled .deco-text { display: block; font-size: 26px; }
 }
+
+/* «О компании»: две цитаты заказчика в одной колонке */
+.offer__text p + p { margin-top: 1em; }
+
+/* Пятое преимущество: на десктопе 5 в ряд, при двух колонках — на всю ширину */
+@media (min-width: 1200px) {
+  .advantages__list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 576px) and (max-width: 1199.98px) {
+  .advantages__item_wide { grid-column: span 2; aspect-ratio: auto; }
+  .advantages__item_wide .adv-card { min-height: 280px; }
+}

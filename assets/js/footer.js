@@ -3,6 +3,8 @@
    ========================================================================== */
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // Корень сайта — от адреса этого скрипта (assets/js/footer.js), работает и на 404
+  const siteRoot = new URL("../../", document.currentScript ? document.currentScript.src : location.href);
   const acc = document.querySelector("[data-cta-acc]");
 
   if (acc) {
@@ -54,6 +56,41 @@
       body.hidden = !open;
     });
   });
+
+  // Страницы услуг: строка «Назад / название» появляется, когда H1 ушёл вверх
+  const subnav = document.querySelector("[data-subnav]");
+  const pageTitle = document.querySelector(".page-top__title");
+  if (subnav && pageTitle && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      subnav.classList.toggle("is-visible", passed);
+      subnav.toggleAttribute("inert", !passed);
+    }).observe(pageTitle);
+    subnav.toggleAttribute("inert", true);
+  }
+
+  // Уведомление о cookie: показывается, пока посетитель не нажал «Принять»
+  const COOKIE_KEY = "rk-cookie-ok";
+  let accepted = false;
+  try { accepted = localStorage.getItem(COOKIE_KEY) === "1"; } catch (e) { accepted = false; }
+  if (!accepted) {
+    const box = document.createElement("div");
+    box.className = "cookie";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Уведомление об использовании cookie");
+    const policy = new URL("politika-konfidencialnosti.html", siteRoot).href;
+    box.innerHTML =
+      '<p class="cookie__text">Мы используем файлы cookie, чтобы сайт работал корректно. ' +
+      'Подробнее — в&nbsp;<a href="' + policy + '">Политике конфиденциальности</a>.</p>' +
+      '<button class="cookie__btn" type="button">Принять</button>';
+    document.body.appendChild(box);
+    requestAnimationFrame(() => setTimeout(() => box.classList.add("is-visible"), reduced.matches ? 0 : 600));
+    box.querySelector(".cookie__btn").addEventListener("click", () => {
+      try { localStorage.setItem(COOKIE_KEY, "1"); } catch (e) { /* приватный режим */ }
+      box.classList.remove("is-visible");
+      setTimeout(() => box.remove(), reduced.matches ? 0 : 300);
+    });
+  }
 
   // Наверх
   document.querySelectorAll("[data-scroll-top]").forEach((btn) =>

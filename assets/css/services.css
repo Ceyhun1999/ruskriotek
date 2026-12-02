@@ -300,3 +300,524 @@
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   Страницы услуг — по референсу rivs.ru/service/… и rivs.ru/technology/…
+   Набор блоков; каждая страница собирается из своих блоков по содержанию.
+   ========================================================================== */
+.svc {
+  --svc-line: rgba(12, 11, 11, 0.15);
+  padding: 0 var(--padding-container);
+}
+
+/* Общая разметка раздела: линия сверху, отступ между разделами */
+.svc-sec {
+  margin-top: calc(var(--px) * 140);
+  padding-top: calc(var(--px) * 32);
+  border-top: 1px solid var(--svc-line);
+}
+.svc-sec__title {
+  font-size: calc(var(--px) * 48);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.svc-text {
+  font-size: max(15px, calc(var(--px) * 24));
+  line-height: 1.5;
+}
+.svc-text p { max-width: 62ch; }
+.svc-text p + p,
+.svc-text p + ul,
+.svc-text ul + p { margin-top: 1.2em; }
+.svc-text a {
+  color: var(--c-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--t-fast);
+}
+.svc-text a:hover { color: var(--c-red); }
+.svc-text strong { font-weight: 600; }
+
+/* Список с красным маркером (как у референса) */
+.svc-list {
+  display: grid;
+  gap: 0.75em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.svc-list li {
+  position: relative;
+  max-width: 60ch;
+  padding-left: 2.1em;
+}
+.svc-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.38em;
+  width: 0.7em;
+  height: 0.62em;
+  background-color: var(--c-red);
+  clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%, 26% 50%);
+}
+
+/* --- Вступление: крупный лид в правых двух третях --- */
+.svc-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: calc(var(--px) * 40);
+  margin-top: calc(var(--px) * 100);
+}
+.svc-intro__body { grid-column: 2; }
+.svc-intro__lead {
+  max-width: 34ch;
+  font-size: calc(var(--px) * 40);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.svc-intro .svc-text { margin-top: calc(var(--px) * 40); }
+
+/* --- Две колонки: заголовок слева (липкий), текст справа --- */
+.svc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--px) * 20);
+}
+.svc-split > .svc-sec__title {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--padding-container) / 2 + var(--head-height) + var(--px) * 32);
+  padding-right: calc(var(--px) * 40);
+}
+
+/* --- Сетка пунктов с галочкой (2 колонки между линиями) --- */
+.svc-checks .svc-text { margin-top: calc(var(--px) * 24); }
+.svc-checks__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--px) * 20);
+  margin: calc(var(--px) * 64) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.svc-checks__item {
+  display: flex;
+  gap: calc(var(--px) * 40);
+  padding: calc(var(--px) * 44) 0;
+  border-top: 1px solid var(--svc-line);
+  font-size: max(15px, calc(var(--px) * 24));
+  line-height: 1.45;
+}
+.svc-checks__item svg {
+  flex: 0 0 auto;
+  width: max(20px, calc(var(--px) * 36));
+  height: max(20px, calc(var(--px) * 36));
+  margin-top: -0.1em;
+  fill: none;
+  stroke: var(--c-red);
+  stroke-width: 2.5;
+}
+.svc-checks__after { margin-top: calc(var(--px) * 24); }
+
+/* --- Этапы: нумерованный порядок работ --- */
+.svc-steps__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--px) * 20);
+}
+.svc-steps__list {
+  margin: calc(var(--px) * 64) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.svc-steps__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--px) * 20);
+  align-items: center;
+  padding: calc(var(--px) * 28) 0;
+  border-top: 1px solid var(--svc-line);
+  counter-increment: step;
+}
+.svc-steps__item::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--c-blue);
+  font-size: calc(var(--px) * 64);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.svc-steps__item p {
+  max-width: 48ch;
+  font-size: max(15px, calc(var(--px) * 24));
+  line-height: 1.45;
+}
+.svc-steps__item:last-child { border-bottom: 1px solid var(--svc-line); }
+.svc-steps__after { margin-top: calc(var(--px) * 32); margin-left: 50%; }
+
+/* --- Синий акцент: модель «без капитальных затрат» --- */
+.svc-accent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--px) * 20);
+  margin-top: calc(var(--px) * 140);
+  padding: calc(var(--px) * 80) calc(var(--px) * 64);
+  background-color: var(--c-blue);
+  color: var(--c-white);
+}
+.svc-accent .svc-sec__title { padding-right: calc(var(--px) * 40); }
+.svc-accent .svc-text p { color: rgba(255, 255, 255, 0.82); }
+.svc-accent__pay {
+  margin-top: calc(var(--px) * 40) !important;
+  padding-top: calc(var(--px) * 32);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--c-white) !important;
+  font-size: calc(var(--px) * 32);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.svc-text .svc-accent__btn,
+.svc-accent__btn {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  margin-top: calc(var(--px) * 48);
+  padding: 0 calc(var(--px) * 28);
+  background-color: var(--c-red);
+  color: var(--c-white);
+  font-size: max(14px, calc(var(--px) * 20));
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.svc-accent__btn svg { width: 14px; height: 14px; }
+.svc-text .svc-accent__btn:hover { background-color: var(--c-white); color: var(--c-red); }
+.svc-accent__btn:focus-visible { outline: 2px solid var(--c-white); outline-offset: 3px; }
+
+/* --- Фото + текст --- */
+.svc-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--px) * 20);
+  align-items: start;
+}
+.svc-media__img {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: #dfe3e8;
+}
+.svc-media__img img { width: 100%; height: 100%; object-fit: cover; }
+.svc-media__img_contain { background: none; aspect-ratio: auto; }
+.svc-media__img_contain img { height: auto; object-fit: contain; }
+.svc-media__body .svc-text { margin-top: calc(var(--px) * 32); }
+
+/* Широкое изображение без подложки (вырезанный транспорт) */
+.svc-wide {
+  margin: calc(var(--px) * 120) 0 0;
+}
+.svc-wide img { width: 100%; height: auto; }
+
+/* --- Схема пути газа (СПХР): пять узлов в одну строку --- */
+.svc-flow__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: calc(var(--px) * 64) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: node;
+}
+.svc-flow__item {
+  position: relative;
+  padding: 0 calc(var(--px) * 28) 0 0;
+  counter-increment: node;
+}
+.svc-flow__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--px) * 120);
+  height: calc(var(--px) * 120);
+  min-width: 64px;
+  min-height: 64px;
+  border: 1px solid var(--c-blue);
+  background-color: var(--c-frost);
+  color: var(--c-blue);
+}
+.svc-flow__icon svg {
+  width: 56%;
+  height: 56%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Соединительная линия между узлами */
+.svc-flow__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: max(32px, calc(var(--px) * 60));
+  left: max(64px, calc(var(--px) * 120));
+  right: 0;
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--c-blue) 50%, transparent 0);
+  background-size: 10px 1px;
+}
+.svc-flow__item:last-child .svc-flow__icon {
+  border-color: var(--c-red);
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+.svc-flow__name {
+  margin-top: calc(var(--px) * 32);
+  font-size: max(16px, calc(var(--px) * 28));
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.svc-flow__name::before {
+  content: counter(node) ". ";
+  color: var(--c-blue);
+}
+.svc-flow__text {
+  margin-top: calc(var(--px) * 12);
+  color: rgba(12, 11, 11, 0.7);
+  font-size: max(14px, calc(var(--px) * 20));
+  line-height: 1.45;
+}
+
+/* --- Итоговая формулировка заказчика --- */
+.svc-statement {
+  margin-top: calc(var(--px) * 160);
+  padding: calc(var(--px) * 64) 0 0;
+  border-top: 2px solid var(--c-red);
+}
+.svc-statement__text {
+  max-width: 24ch;
+  font-size: calc(var(--px) * 72);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.svc-statement__sub {
+  max-width: 50ch;
+  margin-top: calc(var(--px) * 32);
+  margin-left: 33.333%;
+  font-size: max(15px, calc(var(--px) * 24));
+  line-height: 1.45;
+}
+
+/* --- Смотрите также: соседние услуги --- */
+.svc-more {
+  margin-top: calc(var(--px) * 160);
+  padding-bottom: calc(var(--px) * 80);
+}
+.svc-more__title {
+  font-size: calc(var(--px) * 108);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.svc-more__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--px) * 20);
+  margin: calc(var(--px) * 64) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.svc-more__link { display: block; }
+.svc-more__media {
+  aspect-ratio: 900 / 518;
+  overflow: hidden;
+  background-color: #dfe3e8;
+}
+.svc-more__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.svc-more__name {
+  margin-top: calc(var(--px) * 20);
+  font-size: max(16px, calc(var(--px) * 28));
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: color var(--t-fast);
+}
+@media (hover: hover) {
+  .svc-more__link:hover img { transform: scale(1.06); }
+  .svc-more__link:hover .svc-more__name { color: var(--c-red); }
+}
+.svc-more__link:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 4px; }
+
+/* --- Липкая строка «Назад / название» (появляется после H1) --- */
+.subnav {
+  position: fixed;
+  top: calc(var(--padding-container) / 2 + var(--head-height));
+  left: var(--padding-container);
+  right: var(--padding-container);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 64);
+  height: max(40px, calc(var(--px) * 56));
+  padding: 0 calc(var(--px) * 20);
+  border-top: 1px solid var(--svc-line, rgba(12, 11, 11, 0.15));
+  background-color: var(--c-white);
+  font-size: max(13px, calc(var(--px) * 18));
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition: opacity var(--t-fast), transform var(--t-fast), visibility 0s var(--t-fast);
+}
+.subnav.is-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+.subnav__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-red);
+}
+.subnav__back svg { width: 14px; height: 14px; transform: scaleX(-1); }
+.subnav__back:hover { color: var(--c-blue); }
+.subnav__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ----- Планшет ----- */
+@media (max-width: 1023.98px) {
+  .svc-sec, .svc-accent { margin-top: 72px; }
+  .svc-sec__title { font-size: min(30px, 5vw); }
+  .svc-intro { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+  .svc-intro__body { grid-column: 1; }
+  .svc-intro__lead { font-size: min(28px, 5.4vw); }
+  .svc-split,
+  .svc-media,
+  .svc-accent,
+  .svc-steps__head { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .svc-split > .svc-sec__title { position: static; padding-right: 0; }
+  .svc-accent { padding: 48px 32px; }
+  .svc-accent__pay { font-size: 20px; }
+  .svc-steps__item::before { font-size: 40px; }
+  .svc-steps__after { margin-left: 0; }
+  .svc-flow__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .svc-flow__item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 20px;
+    padding: 0 0 28px;
+  }
+  .svc-flow__icon { grid-row: span 2; width: 64px; height: 64px; }
+  .svc-flow__item:not(:last-child)::after {
+    top: 64px;
+    bottom: 0;
+    left: 32px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background-image: linear-gradient(180deg, var(--c-blue) 50%, transparent 0);
+    background-size: 1px 10px;
+  }
+  .svc-flow__name { margin-top: 4px; }
+  .svc-statement { margin-top: 88px; }
+  .svc-statement__text { font-size: min(44px, 7.6vw); }
+  .svc-statement__sub { margin-left: 0; }
+  .svc-more { margin-top: 88px; }
+  .svc-more__title { font-size: min(56px, 10vw); }
+  .svc-more__list {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--padding-container) * -1);
+    padding: 0 var(--padding-container);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .svc-more__list::-webkit-scrollbar { display: none; }
+  .svc-more__list > li { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
+}
+
+/* Размер текста на узких экранах фиксированный */
+@media (max-width: 1023.98px) {
+  .svc-text,
+  .svc-steps__item p,
+  .svc-checks__item,
+  .svc-statement__sub { font-size: 17px; }
+  .svc-flow__text { font-size: 15px; }
+  .svc-flow__name,
+  .svc-more__name { font-size: 17px; }
+  .svc-accent__btn { font-size: 15px; padding: 0 20px; }
+}
+
+/* ----- Телефон ----- */
+@media (max-width: 767.98px) {
+  .svc-text,
+  .svc-steps__item p,
+  .svc-checks__item,
+  .svc-statement__sub { font-size: 16px; }
+  .svc-flow__text { font-size: 14px; }
+  .svc-intro__lead { font-size: 21px; }
+  .svc-checks__item svg { width: 20px; height: 20px; }
+  .svc-sec, .svc-accent { margin-top: 56px; }
+  .svc-sec { padding-top: 20px; }
+  .svc-sec__title { font-size: min(24px, 6.4vw); }
+  .svc-checks__list { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .svc-checks__item { gap: 16px; padding: 18px 0; }
+  .svc-steps__list { margin-top: 24px; }
+  .svc-steps__item { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+  .svc-steps__item::before { font-size: 28px; }
+  .svc-accent {
+    margin-inline: calc(var(--padding-container) * -1);
+    padding: 40px var(--padding-container);
+  }
+  .svc-accent__pay { font-size: 18px; }
+  .svc-wide { margin-top: 56px; }
+  .svc-statement { margin-top: 64px; padding-top: 32px; }
+  .svc-more { margin-top: 64px; padding-bottom: 24px; }
+  .subnav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-more__media img { transform: none !important; }
+  .subnav { transition: none; }
+}
+
+/* --- Страница «Услуги»: одна сетка из 9 карточек --- */
+.svc_catalog { --c-panel: #0e1b33; padding-bottom: calc(var(--px) * 80); }
+.svc-catalog__list { margin-top: calc(var(--px) * 64); }
+/* При двух колонках первая карточка широкая (фото слева, текст справа), чтобы не было пустого места */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .services__item_lead { grid-column: span 2; }
+  .services__item_lead .service-card { flex-direction: row; gap: 0; }
+  .services__item_lead .service-card__media { flex: 1 1 56%; aspect-ratio: auto; min-height: 100%; }
+  .services__item_lead .service-card__content { flex: 0 0 44%; padding-top: calc(var(--px) * 40); }
+}
+@media (max-width: 1023.98px) { .svc-catalog__list { margin-top: 32px; } }
+/* «О компании»: раздел «Полный цикл» перед серым блоком */
+.svc_about { padding-bottom: calc(var(--px) * 140); }
+@media (max-width: 1023.98px) { .svc_about { padding-bottom: 72px; } }
+
+/* Баннеры услуг сохраняют полный кадр и на телефонах. */
+@media (max-width: 767.98px) {
+  .page-top:has(+ .svc:not(.svc_about):not(.svc_catalog)) .page-top__media { aspect-ratio: 1392 / 562; }
+}

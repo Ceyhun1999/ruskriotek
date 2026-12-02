@@ -175,35 +175,6 @@ html:not(.js) .deco-fade { opacity: 1; }
   transform: translateY(0);
 }
 
-/* --- Анимация текста: буквы поднимаются на 5px с задержкой 10 мс --- */
-.split__word {
-  display: inline-block;
-  white-space: pre;
-}
-.split__char {
-  display: inline-block;
-  white-space: pre;
-  opacity: 0;
-  transform: translateY(5px);
-  transition-property: opacity, transform;
-  transition-duration: 0.1s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-delay: calc(var(--line-delay, 0s) + var(--i, 0) * 10ms);
-}
-.is-revealed .split__char {
-  opacity: 1;
-  transform: none;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.2, 0.65, 0.3, 0.9);
-}
-
-
-/* Без JS текст виден сразу */
-html:not(.js) .split__char {
-  opacity: 1;
-  transform: none;
-}
-
 /* --- Планшет: 10 колонок референса = 20 полуколонок --- */
 @media (max-width: 1199.98px) {
   .about {
@@ -284,12 +255,6 @@ html:not(.js) .split__char {
   .arrow-link { font-size: calc(var(--px) * 12); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .split__char {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 /* Подписи схемы крупнее на узких экранах (размер в единицах viewBox) */
 @media (max-width: 1199.98px) {
@@ -317,3 +282,6 @@ html:not(.js) .split__char {
 @media (prefers-reduced-motion: reduce) {
   .deco-marker { transition: none; }
 }
+
+/* Страница «О компании»: второй абзац текста заказчика — сразу под первым */
+.about__text + .about__text { margin-top: 1em; }

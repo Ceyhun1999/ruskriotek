@@ -487,3 +487,327 @@
   .article-row__media img { transform: none !important; }
   .article-row .news-card__icon svg { animation: none !important; }
 }
+
+/* ==========================================================================
+   Страница статьи — по референсу rivs.ru (новость пресс-центра)
+   Три колонки: липкая кнопка «назад» | колонка статьи | пусто.
+   ========================================================================== */
+.page-top_post {
+  padding-bottom: 0;
+}
+.page-top_post .breadcrumbs { margin-bottom: 0; }
+
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 469fr) minmax(0, 917fr) minmax(0, 474fr);
+  padding: calc(var(--px) * 40) var(--padding-container) 0;
+}
+
+.post__aside { min-width: 0; }
+
+/* Кнопка «назад»: серый слой уезжает, открывая красный */
+.back-btn {
+  position: sticky;
+  top: calc(var(--padding-container) / 2 + var(--head-height) + var(--px) * 24);
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(var(--px) * 293);
+  min-width: 180px;
+  height: calc(var(--px) * 60);
+  min-height: 44px;
+  padding: 0 calc(var(--px) * 20);
+  overflow: hidden;
+  background-color: var(--c-red);
+  color: var(--c-ink);
+  font-size: max(14px, calc(var(--px) * 22));
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.back-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #dfe3e8;
+  transform-origin: 100% 50%;
+  transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.back-btn__icon {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+}
+.back-btn:focus-visible { color: var(--c-white); }
+.back-btn:focus-visible::before { transform: scaleX(0); }
+@media (hover: hover) {
+  .back-btn:hover { color: var(--c-white); }
+  .back-btn:hover::before { transform: scaleX(0); }
+}
+.back-btn:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+.post__title {
+  font-size: calc(var(--px) * 48);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.post__meta {
+  margin-top: calc(var(--px) * 20);
+  color: #6f7173;
+  font-size: max(14px, calc(var(--px) * 20));
+}
+.post__meta a { transition: color var(--t-fast); }
+.post__meta a:hover { color: var(--c-red); }
+
+.post__media {
+  margin: calc(var(--px) * 20) 0 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: #dfe3e8;
+}
+.post__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post__content {
+  margin-top: calc(var(--px) * 64);
+  font-size: max(15px, calc(var(--px) * 20));
+  line-height: 1.5;
+}
+.post__content p + p { margin-top: 1.5em; }
+.post__note {
+  color: #6f7173;
+  font-style: italic;
+}
+
+/* --- Смотрите также --- */
+.post-more {
+  margin: calc(var(--px) * 140) var(--padding-container) 0;
+  padding: calc(var(--px) * 160) 0 calc(var(--px) * 80);
+  border-top: 1px solid rgba(12, 11, 11, 0.15);
+}
+.post-more__title {
+  font-size: calc(var(--px) * 108);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.post-more__list { margin-top: calc(var(--px) * 64); }
+
+/* Планшет и телефон: одна колонка, кнопка «назад» над заголовком */
+@media (max-width: 1023.98px) {
+  .post {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+  }
+  .back-btn {
+    position: static;
+    width: 180px;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .post__title { font-size: min(36px, 7vw); }
+  .post__content { margin-top: 32px; }
+  .post-more {
+    margin-top: 72px;
+    padding: 64px 0 32px;
+  }
+  .post-more__title { font-size: min(56px, 10vw); }
+  .post-more__list { margin-top: 32px; }
+}
+@media (max-width: 767.98px) {
+  .post__title { font-size: min(26px, 7vw); }
+  .post__meta,
+  .post__media { margin-top: 12px; }
+  .post__meta { font-size: 14px; }
+  .post__content { margin-top: 24px; font-size: 15px; }
+  .post-more { margin-top: 56px; padding-top: 48px; padding-bottom: 24px; }
+}
+
+/* --- Подзаголовки и списки внутри статьи и документов --- */
+.post__content h2 {
+  margin-top: 2em;
+  font-size: max(20px, calc(var(--px) * 32));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.post__content h2 + p,
+.post__content h2 + ul,
+.post__content h2 + ol { margin-top: 0.8em; }
+.post__content ul,
+.post__content ol {
+  display: grid;
+  gap: 0.6em;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.post__content p + ul,
+.post__content p + ol { margin-top: 0.8em; }
+.post__content ul + p,
+.post__content ol + p { margin-top: 1.5em; }
+.post__content li {
+  position: relative;
+  padding-left: 1.8em;
+}
+.post__content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.5em;
+  width: 0.6em;
+  height: 0.54em;
+  background-color: var(--c-red);
+  clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%, 26% 50%);
+}
+.post__content ol { counter-reset: li; }
+.post__content ol > li { counter-increment: li; }
+.post__content ol > li::before {
+  content: counter(li) ".";
+  position: absolute;
+  left: 0;
+  color: var(--c-blue);
+  font-weight: 600;
+}
+.post__content a {
+  color: var(--c-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--t-fast);
+}
+.post__content a:hover { color: var(--c-red); }
+
+/* ==========================================================================
+   Юридические документы: содержание слева (липкое), текст по центру
+   ========================================================================== */
+.page-top__title_doc { font-size: calc(var(--px) * 80); line-height: 1; }
+.legal { padding-top: calc(var(--px) * 64); padding-bottom: calc(var(--px) * 120); }
+.legal__toc {
+  position: sticky;
+  top: calc(var(--padding-container) / 2 + var(--head-height) + var(--px) * 24);
+  padding-right: calc(var(--px) * 40);
+}
+.legal__toc-title {
+  margin-bottom: 12px;
+  font-size: max(14px, calc(var(--px) * 18));
+  font-weight: 600;
+}
+.legal__toc ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+.legal__toc li { counter-increment: toc; }
+.legal__toc a {
+  display: flex;
+  gap: 8px;
+  color: rgba(12, 11, 11, 0.62);
+  font-size: max(13px, calc(var(--px) * 16));
+  line-height: 1.35;
+  transition: color var(--t-fast);
+}
+.legal__toc a::before { content: counter(toc) "."; color: var(--c-blue); }
+.legal__toc a:hover { color: var(--c-red); }
+.legal__lead {
+  color: #6f7173;
+  font-size: max(15px, calc(var(--px) * 22));
+  line-height: 1.45;
+}
+.legal__content { margin-top: calc(var(--px) * 24); }
+.legal__sec h2 { margin-top: 1.6em; scroll-margin-top: calc(var(--head-height) + 40px); }
+.legal__sec p + p { margin-top: 1em; }
+
+@media (max-width: 1023.98px) {
+  .page-top__title_doc { font-size: min(44px, 7.4vw); }
+  .legal { padding-top: 32px; padding-bottom: 72px; }
+  .legal__aside { display: none; }
+}
+
+/* ==========================================================================
+   Служебные: «Заявка отправлена», 404
+   ========================================================================== */
+.notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--px) * 40);
+  align-items: center;
+  min-height: 70vh;
+  padding: calc(var(--padding-container) / 2 + var(--head-height) + var(--px) * 80)
+    var(--padding-container) calc(var(--px) * 140);
+}
+.notice__big {
+  color: var(--c-blue);
+  font-size: calc(var(--px) * 360);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.notice__big svg { width: calc(var(--px) * 320); height: calc(var(--px) * 320); }
+.notice__title {
+  font-size: calc(var(--px) * 72);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.notice__lead,
+.notice__text {
+  max-width: 46ch;
+  margin-top: calc(var(--px) * 28);
+  font-size: max(16px, calc(var(--px) * 24));
+  line-height: 1.45;
+}
+.notice__text { color: #6f7173; font-size: max(15px, calc(var(--px) * 20)); }
+.notice__text a { color: var(--c-blue); text-decoration: underline; text-underline-offset: 0.2em; }
+.notice__links {
+  display: grid;
+  gap: 0;
+  max-width: 520px;
+  margin: calc(var(--px) * 48) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(12, 11, 11, 0.15);
+}
+.notice__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-bottom: 1px solid rgba(12, 11, 11, 0.15);
+  font-size: max(15px, calc(var(--px) * 22));
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: color var(--t-fast);
+}
+.notice__link svg { width: 16px; height: 16px; transition: transform var(--t-fast); }
+.notice__link:hover { color: var(--c-red); }
+.notice__link:hover svg { transform: translateX(4px); }
+
+@media (max-width: 1023.98px) {
+  .notice { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; gap: 24px; padding-bottom: 72px; }
+  .notice__big { font-size: min(160px, 36vw); }
+  .notice__big svg { width: min(120px, 28vw); height: min(120px, 28vw); }
+  .notice__title { font-size: min(40px, 8.4vw); }
+  .notice__links { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice__link svg { transition: none; }
+}
