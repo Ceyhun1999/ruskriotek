@@ -16,16 +16,16 @@
   <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=68">
-  <link rel="stylesheet" href="assets/css/base.css?v=68">
-  <link rel="stylesheet" href="assets/css/header.css?v=68">
-  <link rel="stylesheet" href="assets/css/hero.css?v=68">
-  <link rel="stylesheet" href="assets/css/about.css?v=68">
-  <link rel="stylesheet" href="assets/css/services.css?v=68">
-  <link rel="stylesheet" href="assets/css/advantages.css?v=68">
-  <link rel="stylesheet" href="assets/css/clients.css?v=68">
-  <link rel="stylesheet" href="assets/css/blog.css?v=68">
-  <link rel="stylesheet" href="assets/css/footer.css?v=68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=69">
+  <link rel="stylesheet" href="assets/css/base.css?v=69">
+  <link rel="stylesheet" href="assets/css/header.css?v=69">
+  <link rel="stylesheet" href="assets/css/hero.css?v=69">
+  <link rel="stylesheet" href="assets/css/about.css?v=69">
+  <link rel="stylesheet" href="assets/css/services.css?v=69">
+  <link rel="stylesheet" href="assets/css/advantages.css?v=69">
+  <link rel="stylesheet" href="assets/css/clients.css?v=69">
+  <link rel="stylesheet" href="assets/css/blog.css?v=69">
+  <link rel="stylesheet" href="assets/css/footer.css?v=69">
 
   <script type="application/ld+json">
   {
@@ -48,12 +48,12 @@
     }
   }
   </script>
-  <script src="assets/js/header.js?v=68" defer></script>
-  <script src="assets/js/hero-slider.js?v=68" defer></script>
-  <script src="assets/js/reveal.js?v=68" defer></script>
-  <script src="assets/js/clients.js?v=68" defer></script>
-  <script src="assets/js/footer.js?v=68" defer></script>
-  <script src="assets/js/blog-slider.js?v=68" defer></script>
+  <script src="assets/js/header.js?v=69" defer></script>
+  <script src="assets/js/hero-slider.js?v=69" defer></script>
+  <script src="assets/js/reveal.js?v=69" defer></script>
+  <script src="assets/js/clients.js?v=69" defer></script>
+  <script src="assets/js/footer.js?v=69" defer></script>
+  <script src="assets/js/blog-slider.js?v=69" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -77,11 +77,11 @@
       <path d="M2 1h7v7M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.4"/>
     </symbol>
 
-    <!-- Автономная газификация: резервуар → трубопровод → цех -->
+    <!-- Автономная газификация: цистерна → трубопровод → цех -->
     <symbol id="ic-autonomous" viewBox="0 0 64 64">
       <path d="M4 54h56"/>
       <rect x="6" y="30" width="24" height="12" rx="6"/>
-      <path d="M11 42v4h4v-4M21 42v4h4v-4"/>
+      <circle cx="12" cy="46" r="3"/><circle cx="24" cy="46" r="3"/>
       <path d="M38 54V36l7 5v-5l7 5v-5l7 5v13"/>
       <path d="M43 48h4M51 48h4"/>
       <path d="M30 36h4v10h4" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
@@ -108,15 +108,16 @@
       <path d="M4 34h20M40 34h20" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
-    <!-- Приём, хранение и регазификация: резервуар → испаритель → ГРП -->
+    <!-- Приём и регазификация: цистерна → испаритель → ГРП (без хранилища) -->
     <symbol id="ic-regas" viewBox="0 0 64 64">
-      <rect x="6" y="8" width="14" height="44" rx="7"/>
-      <path d="M9 52v4M17 52v4M4 56h56"/>
+      <rect x="2" y="32" width="22" height="14" rx="7"/>
+      <circle cx="8" cy="50" r="3"/><circle cx="18" cy="50" r="3"/>
+      <path d="M4 56h56"/>
       <rect x="28" y="18" width="14" height="34"/>
       <path d="M32 18v34M35 18v34M38 18v34"/>
       <rect x="48" y="38" width="12" height="14"/>
       <path d="M52 38v-4h4v4"/>
-      <path d="M20 44h8M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
+      <path d="M24 40h4M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
     <!-- Перевод котельных: здание котельной с дымовой трубой -->
@@ -201,7 +202,7 @@
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-network"/></svg>
               </a>
               <a class="header__cat-iw-item-s" href="regazifikaciya-spg.html">
-                <span class="p1">Приём, хранение и регазификация СПГ</span>
+                <span class="p1">Приём и регазификация СПГ</span>
                 <svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg>
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-regas"/></svg>
               </a>
@@ -290,7 +291,7 @@
           <a class="menu__list-item" href="avtonomnaya-gazifikaciya.html"><span>Автономная газификация</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="postavki-spg.html"><span>Поставки СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="sistemy-gazosnabzheniya.html"><span>Системы газоснабжения</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
-          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём, хранение и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
+          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="perevod-kotelnyh-na-gaz.html"><span>Перевод котельных на природный газ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="uslugi.html"><span>Все решения по газоснабжению</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
         </div>
@@ -321,36 +322,28 @@
     <section class="hero" data-header-theme="dark" data-hero-slider aria-roledescription="карусель" aria-labelledby="hero-title">
       <!-- Кадры Codex (assets/img/hero/), исправления по docs/codex/TASK-fix-01.md приняты. -->
       <div class="hero__slides">
-        <figure class="hero__slide is-active" role="group" aria-roledescription="слайд" aria-label="1 из 4" data-caption="Криогенный пар при работе с СПГ на площадке" style="--pos-d:50% 50%;--pos-m:50% 50%">
-          <picture>
-            <source media="(max-width: 767.98px)" type="image/avif" srcset="assets/img/hero/slide-01-night-vapor-m720.avif">
-            <source media="(max-width: 767.98px)" type="image/webp" srcset="assets/img/hero/slide-01-night-vapor-m720.webp">
-            <source type="image/avif" srcset="assets/img/hero/slide-01-night-vapor-1280.avif 1280w, assets/img/hero/slide-01-night-vapor-1920.avif 1920w" sizes="100vw">
-            <img class="hero__media" src="assets/img/hero/slide-01-night-vapor-1920.webp" srcset="assets/img/hero/slide-01-night-vapor-1280.webp 1280w, assets/img/hero/slide-01-night-vapor-1920.webp 1920w" sizes="100vw" alt="Криогенный пар при работе с СПГ на площадке" width="1920" height="1080" decoding="async">
-          </picture>
-        </figure>
-        <figure class="hero__slide" role="group" aria-roledescription="слайд" aria-label="2 из 4" aria-hidden="true" data-caption="Криогенные полуприцепы-цистерны и испарительная установка" style="--pos-d:50% 50%;--pos-m:50% 50%">
+        <figure class="hero__slide is-active" role="group" aria-roledescription="слайд" aria-label="1 из 3" data-caption="Криогенные полуприцепы-цистерны с регазификационной установкой" style="--pos-d:50% 50%;--pos-m:50% 50%">
           <picture>
             <source media="(max-width: 767.98px)" type="image/avif" srcset="assets/img/hero/slide-02-trailers-site-m720.avif">
             <source media="(max-width: 767.98px)" type="image/webp" srcset="assets/img/hero/slide-02-trailers-site-m720.webp">
             <source type="image/avif" srcset="assets/img/hero/slide-02-trailers-site-1280.avif 1280w, assets/img/hero/slide-02-trailers-site-1920.avif 1920w" sizes="100vw">
-            <img class="hero__media" src="assets/img/hero/slide-02-trailers-site-1920.webp" srcset="assets/img/hero/slide-02-trailers-site-1280.webp 1280w, assets/img/hero/slide-02-trailers-site-1920.webp 1920w" sizes="100vw" alt="Криогенные полуприцепы-цистерны и испарительная установка" width="1920" height="1080" decoding="async" loading="lazy">
+            <img class="hero__media" src="assets/img/hero/slide-02-trailers-site-1920.webp" srcset="assets/img/hero/slide-02-trailers-site-1280.webp 1280w, assets/img/hero/slide-02-trailers-site-1920.webp 1920w" sizes="100vw" alt="Криогенные полуприцепы-цистерны с регазификационной установкой" width="1920" height="1080" decoding="async">
           </picture>
         </figure>
-        <figure class="hero__slide" role="group" aria-roledescription="слайд" aria-label="3 из 4" aria-hidden="true" data-caption="Полуприцеп-цистерна для перевозки СПГ" style="--pos-d:50% 50%;--pos-m:50% 50%">
+        <figure class="hero__slide" role="group" aria-roledescription="слайд" aria-label="2 из 3" aria-hidden="true" data-caption="Криогенный танк-контейнер для перевозки СПГ" style="--pos-d:50% 50%;--pos-m:50% 50%">
           <picture>
             <source media="(max-width: 767.98px)" type="image/avif" srcset="assets/img/hero/slide-03-tanker-side-m720.avif">
             <source media="(max-width: 767.98px)" type="image/webp" srcset="assets/img/hero/slide-03-tanker-side-m720.webp">
             <source type="image/avif" srcset="assets/img/hero/slide-03-tanker-side-1280.avif 1280w, assets/img/hero/slide-03-tanker-side-1920.avif 1920w" sizes="100vw">
-            <img class="hero__media" src="assets/img/hero/slide-03-tanker-side-1920.webp" srcset="assets/img/hero/slide-03-tanker-side-1280.webp 1280w, assets/img/hero/slide-03-tanker-side-1920.webp 1920w" sizes="100vw" alt="Полуприцеп-цистерна для перевозки СПГ" width="1920" height="1080" decoding="async" loading="lazy">
+            <img class="hero__media" src="assets/img/hero/slide-03-tanker-side-1920.webp" srcset="assets/img/hero/slide-03-tanker-side-1280.webp 1280w, assets/img/hero/slide-03-tanker-side-1920.webp 1920w" sizes="100vw" alt="Криогенный танк-контейнер для перевозки СПГ" width="1920" height="1080" decoding="async" loading="lazy">
           </picture>
         </figure>
-        <figure class="hero__slide" role="group" aria-roledescription="слайд" aria-label="4 из 4" aria-hidden="true" data-caption="Доставка испарительной установки на объект" style="--pos-d:50% 50%;--pos-m:50% 50%">
+        <figure class="hero__slide" role="group" aria-roledescription="слайд" aria-label="3 из 3" aria-hidden="true" data-caption="Мобильная регазификационная установка" style="--pos-d:50% 50%;--pos-m:50% 50%">
           <picture>
             <source media="(max-width: 767.98px)" type="image/avif" srcset="assets/img/hero/slide-04-vaporizer-delivery-m720.avif">
             <source media="(max-width: 767.98px)" type="image/webp" srcset="assets/img/hero/slide-04-vaporizer-delivery-m720.webp">
             <source type="image/avif" srcset="assets/img/hero/slide-04-vaporizer-delivery-1280.avif 1280w, assets/img/hero/slide-04-vaporizer-delivery-1920.avif 1920w" sizes="100vw">
-            <img class="hero__media" src="assets/img/hero/slide-04-vaporizer-delivery-1920.webp" srcset="assets/img/hero/slide-04-vaporizer-delivery-1280.webp 1280w, assets/img/hero/slide-04-vaporizer-delivery-1920.webp 1920w" sizes="100vw" alt="Доставка испарительной установки на объект" width="1920" height="1080" decoding="async" loading="lazy">
+            <img class="hero__media" src="assets/img/hero/slide-04-vaporizer-delivery-1920.webp" srcset="assets/img/hero/slide-04-vaporizer-delivery-1280.webp 1280w, assets/img/hero/slide-04-vaporizer-delivery-1920.webp 1920w" sizes="100vw" alt="Мобильная регазификационная установка" width="1920" height="1080" decoding="async" loading="lazy">
           </picture>
         </figure>
       </div>
@@ -358,14 +351,13 @@
 
       <div class="hero__row1">
         <div class="hero__progress" role="group" aria-label="Выбор слайда">
-          <button class="hero__dot is-active" type="button" aria-label="Слайд 1: Криогенный пар при работе с СПГ на площадке" aria-current="true"><span class="hero__dot-fill"></span></button>
-          <button class="hero__dot" type="button" aria-label="Слайд 2: Криогенные полуприцепы-цистерны и испарительная установка"><span class="hero__dot-fill"></span></button>
-          <button class="hero__dot" type="button" aria-label="Слайд 3: Полуприцеп-цистерна для перевозки СПГ"><span class="hero__dot-fill"></span></button>
-          <button class="hero__dot" type="button" aria-label="Слайд 4: Доставка испарительной установки на объект"><span class="hero__dot-fill"></span></button>
+          <button class="hero__dot is-active" type="button" aria-current="true" aria-label="Слайд 1: Криогенные полуприцепы-цистерны с регазификационной установкой"><span class="hero__dot-fill"></span></button>
+          <button class="hero__dot" type="button" aria-label="Слайд 2: Криогенный танк-контейнер для перевозки СПГ"><span class="hero__dot-fill"></span></button>
+          <button class="hero__dot" type="button" aria-label="Слайд 3: Мобильная регазификационная установка"><span class="hero__dot-fill"></span></button>
         </div>
         <p class="hero__row1-title p1" aria-live="off">
-          <span class="hero__count" translate="no">01 / 04</span>
-          <span class="hero__caption">Криогенный пар при работе с СПГ на площадке</span>
+          <span class="hero__count" translate="no">01 / 03</span>
+          <span class="hero__caption">Криогенные полуприцепы-цистерны с регазификационной установкой</span>
         </p>
         <h1 class="hero__title h3" id="hero-title">Поставки сжиженного природного газа, его транспортировка, регазификация и&nbsp;автономное газоснабжение предприятий — независимо от&nbsp;наличия магистрального газопровода</h1>
       </div>
@@ -392,9 +384,10 @@
     <section class="about" id="o-kompanii" data-header-theme="light" aria-labelledby="about-title">
       <h2 class="about__title" id="about-title">
         <span class="visually-hidden">О компании: </span>
-        <span data-split data-line-delay="0.5" translate="no">РУСКРИОТЭК —</span>
+        <span data-split data-line-delay="0.5"><span translate="no">РУСКРИОТЭК</span> — энергия без&nbsp;границ газовой инфраструктуры</span>
       </h2>
-      <!-- Декор: инженерная схема криогенного резервуара (линии прорисовываются при появлении) -->
+      <p class="about__note" data-reveal-slide>От&nbsp;источника СПГ до&nbsp;подачи газа потребителю&nbsp;— один оператор, полный цикл, единая ответственность.</p>
+      <!-- Декор: инженерная схема криогенной цистерны (линии прорисовываются при появлении) -->
       <svg class="about__deco" data-reveal-draw viewBox="0 0 640 360" fill="none" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="deco-inner"><rect x="84" y="104" width="472" height="132" rx="66"/></clipPath>
@@ -404,20 +397,23 @@
         <rect class="deco-line" style="--d:0s" pathLength="1" x="60" y="80" width="520" height="180" rx="90"/>
         <rect class="deco-line deco-thin" style="--d:.25s" pathLength="1" x="84" y="104" width="472" height="132" rx="66"/>
         <path class="deco-line" style="--d:.5s" pathLength="1" d="M88 176H552" clip-path="url(#deco-inner)"/>
-        <path class="deco-line" style="--d:.6s" pathLength="1" d="M170 260 160 300H240L230 260M410 260 400 300H480L470 260"/>
+        <path class="deco-line" style="--d:.6s" pathLength="1" d="M92 262H556M150 262V292M138 292H162"/>
+        <circle class="deco-line" style="--d:.65s" pathLength="1" cx="420" cy="282" r="18"/>
+        <circle class="deco-line" style="--d:.7s" pathLength="1" cx="466" cy="282" r="18"/>
+        <circle class="deco-line" style="--d:.75s" pathLength="1" cx="512" cy="282" r="18"/>
         <path class="deco-line deco-thin" style="--d:.7s" pathLength="1" d="M20 300H620"/>
         <path class="deco-line" style="--d:.8s" pathLength="1" d="M300 80V60H340V80M580 170H612V146"/>
         <path class="deco-line deco-thin" style="--d:.9s" pathLength="1" d="M60 76V36M580 76V36M60 44H580"/>
-        <path class="deco-line deco-thin" style="--d:1.1s" pathLength="1" d="M200 92 160 20H20M420 206 470 338H630"/>
+        <path class="deco-line deco-thin" style="--d:1.1s" pathLength="1" d="M200 92 160 20H20M380 206 400 338H630"/>
         <circle class="deco-fade deco-dot" cx="200" cy="92" r="3"/>
-        <circle class="deco-fade deco-dot" cx="420" cy="206" r="3"/>
+        <circle class="deco-fade deco-dot" cx="380" cy="206" r="3"/>
         <text class="deco-fade deco-text" x="20" y="12">вакуумная изоляция</text>
         <text class="deco-fade deco-text" x="630" y="330" text-anchor="end">СПГ, −162&#8239;°C</text>
-        <text class="deco-fade deco-text deco-muted" x="20" y="330">Криогенный резервуар, схема</text>
+        <text class="deco-fade deco-text deco-muted" x="20" y="330">Криогенная цистерна, схема</text>
       </svg>
       <div class="about__center">
         <p class="about__lead" data-split data-line-delay="0.3">Энергетическая компания, специализирующаяся на&nbsp;поставках сжиженного природного газа, его транспортировке, регазификации и&nbsp;реализации проектов автономного газоснабжения.</p>
-        <p class="about__text" data-reveal-slide>Мы обеспечиваем полный цикл газоснабжения предприятий независимо от&nbsp;наличия магистрального газопровода. Мы не&nbsp;просто поставляем газ&nbsp;— мы создаём для предприятия возможность пользоваться природным газом.</p>
+        <p class="about__text" data-reveal-slide>Создаём автономную газовую инфраструктуру там, где нет магистрального газопровода. Инвестируем в&nbsp;необходимое оборудование и&nbsp;организацию поставок, позволяя предприятиям перейти на&nbsp;природный газ без&nbsp;собственных капитальных вложений в&nbsp;инфраструктуру.</p>
       </div>
       <div class="about__right">
         <p class="about__mark" data-split data-line-delay="0.3">Узнайте больше на&nbsp;странице о&nbsp;компании</p>
@@ -442,12 +438,12 @@
         </div>
       </div>
       <ul class="services__list">
-        <li class="services__item" data-reveal-slide style="--rd:0.0s">
+        <li class="services__item services__item_lead" data-reveal-slide style="--rd:0.0s">
           <a class="service-card" href="avtonomnaya-gazifikaciya.html">
             <div class="service-card__media">
               <picture>
-                <source type="image/avif" srcset="assets/img/services/avtonomnaya-gazifikaciya-450.avif 450w, assets/img/services/avtonomnaya-gazifikaciya.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
-                <img src="assets/img/services/avtonomnaya-gazifikaciya.webp" srcset="assets/img/services/avtonomnaya-gazifikaciya-450.webp 450w, assets/img/services/avtonomnaya-gazifikaciya.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Полуприцепы-цистерны с&nbsp;СПГ подключены к&nbsp;испарительной установке на&nbsp;площадке" width="900" height="518" loading="lazy" decoding="async">
+                <source type="image/avif" srcset="assets/img/services/perevod-kotelnyh-450.avif 450w, assets/img/services/perevod-kotelnyh.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
+                <img src="assets/img/services/perevod-kotelnyh.webp" srcset="assets/img/services/perevod-kotelnyh-450.webp 450w, assets/img/services/perevod-kotelnyh.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Визуализация: котельная с&nbsp;системой приёма и&nbsp;регазификации СПГ" width="900" height="518" loading="lazy" decoding="async">
               </picture>
               <ul class="service-card__tags" aria-label="Теги"><li>Газоснабжение</li><li>Регазификация</li></ul>
             </div>
@@ -455,9 +451,9 @@
               <h3 class="service-card__title">Автономная газификация</h3>
               <dl class="service-card__info">
                 <dt>Для кого</dt>
-                <dd>Предприятия без магистрального газопровода</dd>
+                <dd>Пищевая промышленность, металлургия, паровые котельные для&nbsp;технологических нужд и&nbsp;отопления, выработка электроэнергии на&nbsp;ГПУ, асфальтобетонные заводы (АБЗ) и&nbsp;т.&nbsp;д.</dd>
               </dl>
-              <p class="service-card__desc">Газоснабжение предприятия на&nbsp;сжиженном природном газе там, где нет магистрального газопровода.</p>
+              <p class="service-card__desc">Полный цикл газоснабжения предприятия на&nbsp;сжиженном природном газе там, где нет магистрального газопровода.</p>
             </div>
           </a>
         </li>
@@ -474,7 +470,7 @@
               <h3 class="service-card__title">Поставки СПГ</h3>
               <dl class="service-card__info">
                 <dt>Для кого</dt>
-                <dd>Промышленные и&nbsp;энергетические предприятия</dd>
+                <dd>Промышленные и&nbsp;энергетические предприятия, заправочные станции, аварийное и&nbsp;резервное газоснабжение</dd>
               </dl>
               <p class="service-card__desc">Поставки сжиженного природного газа с&nbsp;доставкой на&nbsp;объект заказчика.</p>
             </div>
@@ -503,18 +499,18 @@
           <a class="service-card" href="regazifikaciya-spg.html">
             <div class="service-card__media">
               <picture>
-                <source type="image/avif" srcset="assets/img/services/regazifikaciya-spg-450.avif 450w, assets/img/services/regazifikaciya-spg.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
-                <img src="assets/img/services/regazifikaciya-spg.webp" srcset="assets/img/services/regazifikaciya-spg-450.webp 450w, assets/img/services/regazifikaciya-spg.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Подключение криогенной цистерны к&nbsp;испарительной установке" width="900" height="518" loading="lazy" decoding="async">
+                <source type="image/avif" srcset="assets/img/services/avtonomnaya-gazifikaciya-450.avif 450w, assets/img/services/avtonomnaya-gazifikaciya.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
+                <img src="assets/img/services/avtonomnaya-gazifikaciya.webp" srcset="assets/img/services/avtonomnaya-gazifikaciya-450.webp 450w, assets/img/services/avtonomnaya-gazifikaciya.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Полуприцепы-цистерны с&nbsp;СПГ подключены к&nbsp;испарительной установке на&nbsp;площадке" width="900" height="518" loading="lazy" decoding="async">
               </picture>
-              <ul class="service-card__tags" aria-label="Теги"><li>Газоснабжение</li><li>СПХР</li></ul>
+              <ul class="service-card__tags" aria-label="Теги"><li>Газоснабжение</li><li>Регазификация</li></ul>
             </div>
             <div class="service-card__content">
-              <h3 class="service-card__title">Приём, хранение и&nbsp;регазификация СПГ</h3>
+              <h3 class="service-card__title">Приём и&nbsp;регазификация СПГ</h3>
               <dl class="service-card__info">
                 <dt>Для кого</dt>
                 <dd>Объекты с&nbsp;автономным газоснабжением</dd>
               </dl>
-              <p class="service-card__desc">Комплексы, которые принимают СПГ, хранят его и&nbsp;переводят в&nbsp;газообразное состояние для потребителя.</p>
+              <p class="service-card__desc">Подача газа потребителю напрямую из&nbsp;криогенной цистерны через регазификатор, без&nbsp;стационарных хранилищ.</p>
             </div>
           </a>
         </li>
@@ -522,8 +518,8 @@
           <a class="service-card" href="perevod-kotelnyh-na-gaz.html">
             <div class="service-card__media">
               <picture>
-                <source type="image/avif" srcset="assets/img/services/perevod-kotelnyh-450.avif 450w, assets/img/services/perevod-kotelnyh.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
-                <img src="assets/img/services/perevod-kotelnyh.webp" srcset="assets/img/services/perevod-kotelnyh-450.webp 450w, assets/img/services/perevod-kotelnyh.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Визуализация: котельная с&nbsp;системой приёма и&nbsp;регазификации СПГ" width="900" height="518" loading="lazy" decoding="async">
+                <source type="image/avif" srcset="assets/img/services/regazifikaciya-spg-450.avif 450w, assets/img/services/regazifikaciya-spg.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
+                <img src="assets/img/services/regazifikaciya-spg.webp" srcset="assets/img/services/regazifikaciya-spg-450.webp 450w, assets/img/services/regazifikaciya-spg.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Подключение криогенной цистерны к&nbsp;испарительной установке" width="900" height="518" loading="lazy" decoding="async">
               </picture>
               <ul class="service-card__tags" aria-label="Теги"><li>Газоснабжение</li><li>Котельные</li></ul>
             </div>
@@ -531,9 +527,9 @@
               <h3 class="service-card__title">Перевод котельных на&nbsp;природный газ</h3>
               <dl class="service-card__info">
                 <dt>Для кого</dt>
-                <dd>Владельцы промышленных котельных</dd>
+                <dd>Котельные, работающие на&nbsp;нефтяном жидком топливе, мазуте и&nbsp;дизеле</dd>
               </dl>
-              <p class="service-card__desc">Перевод промышленных котельных на&nbsp;природный газ с&nbsp;поставками СПГ.</p>
+              <p class="service-card__desc">Перевод котельной на&nbsp;природный газ «под&nbsp;ключ»: строительство площадки регазификации и&nbsp;газопровода до&nbsp;котельной, переоборудование котельной с&nbsp;последующими поставками СПГ.</p>
             </div>
           </a>
         </li>
@@ -541,8 +537,8 @@
           <a class="service-card" href="gazomotornoe-toplivo.html">
             <div class="service-card__media">
               <picture>
-                <source type="image/avif" srcset="assets/img/services/gazomotornoe-toplivo-450.avif 450w, assets/img/services/gazomotornoe-toplivo.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
-                <img src="assets/img/services/gazomotornoe-toplivo.webp" srcset="assets/img/services/gazomotornoe-toplivo-450.webp 450w, assets/img/services/gazomotornoe-toplivo.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Тягач с&nbsp;полуприцепом-цистерной РУСКРИОТЭК" width="900" height="518" loading="lazy" decoding="async">
+                <source type="image/avif" srcset="assets/img/services/perevod-tehniki-450.avif 450w, assets/img/services/perevod-tehniki.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
+                <img src="assets/img/services/perevod-tehniki.webp" srcset="assets/img/services/perevod-tehniki-450.webp 450w, assets/img/services/perevod-tehniki.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Визуализация: карьерный самосвал с&nbsp;криогенным топливным баком СПГ" width="900" height="518" loading="lazy" decoding="async">
               </picture>
               <ul class="service-card__tags" aria-label="Теги"><li>Газомоторное топливо</li><li>СПГ</li></ul>
             </div>
@@ -560,8 +556,8 @@
           <a class="service-card" href="perevod-tehniki-na-spg.html">
             <div class="service-card__media">
               <picture>
-                <source type="image/avif" srcset="assets/img/services/perevod-tehniki-450.avif 450w, assets/img/services/perevod-tehniki.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
-                <img src="assets/img/services/perevod-tehniki.webp" srcset="assets/img/services/perevod-tehniki-450.webp 450w, assets/img/services/perevod-tehniki.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Визуализация: карьерный самосвал с&nbsp;криогенным топливным баком СПГ" width="900" height="518" loading="lazy" decoding="async">
+                <source type="image/avif" srcset="assets/img/services/gazomotornoe-toplivo-450.avif 450w, assets/img/services/gazomotornoe-toplivo.avif 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw">
+                <img src="assets/img/services/gazomotornoe-toplivo.webp" srcset="assets/img/services/gazomotornoe-toplivo-450.webp 450w, assets/img/services/gazomotornoe-toplivo.webp 900w" sizes="(max-width: 767.98px) calc(100vw - 40px), (max-width: 1199.98px) 50vw, 33vw" alt="Тягач с&nbsp;полуприцепом-цистерной РУСКРИОТЭК" width="900" height="518" loading="lazy" decoding="async">
               </picture>
               <ul class="service-card__tags" aria-label="Теги"><li>Газомоторное топливо</li><li>Техника</li></ul>
             </div>
@@ -569,9 +565,9 @@
               <h3 class="service-card__title">Перевод техники на&nbsp;СПГ</h3>
               <dl class="service-card__info">
                 <dt>Для кого</dt>
-                <dd>Карьеры и&nbsp;горнодобывающие предприятия</dd>
+                <dd>Карьеры, горнодобывающие предприятия и&nbsp;логистические компании, использующие на&nbsp;автотранспорте дизельное топливо</dd>
               </dl>
-              <p class="service-card__desc">Перевод грузовой, карьерной и&nbsp;специальной техники на&nbsp;работу с&nbsp;использованием СПГ.</p>
+              <p class="service-card__desc">Перевод магистральной, грузовой, карьерной и&nbsp;специальной техники на&nbsp;СПГ с&nbsp;полным или&nbsp;частичным замещением дизельного топлива.</p>
             </div>
           </a>
         </li>
@@ -588,9 +584,9 @@
               <h3 class="service-card__title">Заправка автотранспорта</h3>
               <dl class="service-card__info">
                 <dt>Для кого</dt>
-                <dd>Автопарки и&nbsp;логистические компании</dd>
+                <dd>Компании, эксплуатирующие технику на&nbsp;СПГ</dd>
               </dl>
-              <p class="service-card__desc">Заправка грузового транспорта и&nbsp;техники сжиженным природным газом.</p>
+              <p class="service-card__desc">Организация заправочной инфраструктуры с&nbsp;последующей заправкой техники непосредственно на&nbsp;объекте заказчика.</p>
             </div>
           </a>
         </li>
@@ -631,27 +627,24 @@
         <!-- Декор: схема цепочки газоснабжения, газ «проходит» по трубопроводу при появлении -->
         <svg class="offer__scheme" data-reveal-draw viewBox="0 0 720 210" fill="none" aria-hidden="true" focusable="false">
           <path class="deco-line deco-thin" style="--d:0s" pathLength="1" d="M0 150H720"/>
-          <rect class="deco-line" style="--d:.1s" pathLength="1" x="12" y="72" width="150" height="50" rx="25"/>
-          <path class="deco-line" style="--d:.2s" pathLength="1" d="M166 136V88h26l10 16v32M12 136h190"/>
-          <circle class="deco-line" style="--d:.3s" pathLength="1" cx="44" cy="141" r="9"/>
-          <circle class="deco-line" style="--d:.3s" pathLength="1" cx="72" cy="141" r="9"/>
-          <circle class="deco-line" style="--d:.3s" pathLength="1" cx="182" cy="141" r="9"/>
-          <rect class="deco-line" style="--d:.35s" pathLength="1" x="252" y="10" width="44" height="122" rx="22"/>
-          <path class="deco-line deco-thin" style="--d:.4s" pathLength="1" d="M260 132v18M288 132v18"/>
+          <rect class="deco-line" style="--d:.1s" pathLength="1" x="52" y="72" width="150" height="50" rx="25"/>
+          <path class="deco-line" style="--d:.2s" pathLength="1" d="M48 136V88H22L12 104v32M12 136h190"/>
+          <circle class="deco-line" style="--d:.3s" pathLength="1" cx="170" cy="141" r="9"/>
+          <circle class="deco-line" style="--d:.3s" pathLength="1" cx="142" cy="141" r="9"/>
+          <circle class="deco-line" style="--d:.3s" pathLength="1" cx="32" cy="141" r="9"/>
           <rect class="deco-line" style="--d:.45s" pathLength="1" x="344" y="56" width="64" height="94"/>
           <path class="deco-line deco-thin" style="--d:.5s" pathLength="1" d="M356 56v94M368 56v94M380 56v94M392 56v94"/>
           <rect class="deco-line" style="--d:.55s" pathLength="1" x="456" y="94" width="48" height="56"/>
           <path class="deco-line deco-thin" style="--d:.6s" pathLength="1" d="M470 94v-10h20v10"/>
           <path class="deco-line" style="--d:.65s" pathLength="1" d="M562 150V96l24 16V96l24 16V96l24 16V60h16v90"/>
           <path class="deco-line deco-thin" style="--d:.7s" pathLength="1" d="M676 150V96h36v54"/>
-          <path class="deco-flow" pathLength="1" d="M162 97h30v-12h48v-40h12M296 112h48M408 112h48M504 122h58"/>
-          <text class="deco-fade deco-text" x="12" y="190">СПГ</text>
-          <text class="deco-fade deco-text" x="244" y="190">хранение</text>
+          <path class="deco-flow" pathLength="1" d="M202 97h71v15h71M408 112h48M504 122h58"/>
+          <text class="deco-fade deco-text" x="52" y="190">СПГ</text>
           <text class="deco-fade deco-text" x="338" y="190">регазификация</text>
-          <text class="deco-fade deco-text" x="460" y="190">ГРП</text>
+          <text class="deco-fade deco-text" x="456" y="190">ГРПШ</text>
           <text class="deco-fade deco-text" x="586" y="190">предприятие</text>
         </svg>
-        <p class="offer__text" data-reveal-slide>Мы создаём газовую инфраструктуру предприятия без значительных первоначальных капитальных вложений со&nbsp;стороны заказчика&nbsp;— в&nbsp;рамках долгосрочного договора. Компания обеспечивает полный цикл: поставку сжиженного природного газа, его транспортировку, хранение и&nbsp;регазификацию&nbsp;— независимо от&nbsp;наличия магистрального газопровода.</p>
+        <p class="offer__text" data-reveal-slide>Мы инвестируем в&nbsp;необходимое оборудование для&nbsp;СПГ и&nbsp;в&nbsp;газовую инфраструктуру предприятия без&nbsp;капитальных вложений со&nbsp;стороны заказчика&nbsp;— в&nbsp;рамках долгосрочного договора поставки газа. Наша компания обеспечивает полный цикл: закупку и&nbsp;поставку сжиженного природного газа, его транспортировку, регазификацию собственным персоналом с&nbsp;последующей подачей природного газа на&nbsp;объект заказчика.</p>
       </div>
     </section>
 
@@ -664,7 +657,7 @@
           <div class="adv-card">
             <span class="adv-card__num"><svg class="num-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.6"/><text x="20" y="27.6" text-anchor="middle">1</text></svg></span>
             <h3 class="adv-card__title">Полный цикл газоснабжения</h3>
-            <p class="adv-card__text">Поставка сжиженного природного газа, его транспортировка, хранение и&nbsp;регазификация, создание газовой инфраструктуры предприятия.</p>
+            <p class="adv-card__text">Поставка сжиженного природного газа, его транспортировка и&nbsp;регазификация напрямую из&nbsp;цистерны, создание газовой инфраструктуры предприятия.</p>
             <div class="adv-card__hover" aria-hidden="true"><svg class="num-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.6"/><text x="20" y="27.6" text-anchor="middle">1</text></svg></div>
           </div>
         </li>
@@ -672,7 +665,7 @@
           <div class="adv-card">
             <span class="adv-card__num"><svg class="num-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.6"/><text x="20" y="27.6" text-anchor="middle">2</text></svg></span>
             <h3 class="adv-card__title">Без капитальных затрат</h3>
-            <p class="adv-card__text">Газовая инфраструктура создаётся без значительных первоначальных вложений со&nbsp;стороны заказчика&nbsp;— в&nbsp;рамках долгосрочного договора.</p>
+            <p class="adv-card__text">Автономная система газоснабжения без&nbsp;необходимости самостоятельно инвестировать в&nbsp;инфраструктуру. Оплата за&nbsp;фактически потреблённый природный газ в&nbsp;рамках долгосрочного договора.</p>
             <div class="adv-card__hover" aria-hidden="true"><svg class="num-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.6"/><text x="20" y="27.6" text-anchor="middle">2</text></svg></div>
           </div>
         </li>
@@ -696,7 +689,7 @@
           <div class="adv-card">
             <span class="adv-card__num"><svg class="num-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.6"/><text x="20" y="27.6" text-anchor="middle">5</text></svg></span>
             <h3 class="adv-card__title">Аттестованный персонал</h3>
-            <p class="adv-card__text">Весь персонал обучен и&nbsp;официально аттестован для работы с&nbsp;СПГ.</p>
+            <p class="adv-card__text">Весь персонал обучен, аттестован и&nbsp;имеет все разрешения и&nbsp;допуски для&nbsp;работы с&nbsp;СПГ.</p>
             <div class="adv-card__hover" aria-hidden="true"><svg class="num-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.6"/><text x="20" y="27.6" text-anchor="middle">5</text></svg></div>
           </div>
         </li>
@@ -935,7 +928,7 @@
           <li><a href="avtonomnaya-gazifikaciya.html">Автономная газификация</a></li>
           <li><a href="postavki-spg.html">Поставки СПГ</a></li>
           <li><a href="sistemy-gazosnabzheniya.html">Системы газоснабжения</a></li>
-          <li><a href="regazifikaciya-spg.html">Приём, хранение и&nbsp;регазификация СПГ</a></li>
+          <li><a href="regazifikaciya-spg.html">Приём и&nbsp;регазификация СПГ</a></li>
           <li><a href="perevod-kotelnyh-na-gaz.html">Перевод котельных на&nbsp;природный газ</a></li>
         </ul>
       </div>

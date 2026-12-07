@@ -14,11 +14,11 @@
   <meta property="og:description" content="Сжиженный природный газ как моторное топливо для карьерной, строительной и магистральной техники: мобильная заправка на объекте заказчика без строительства собственной заправочной инфраструктуры.">
   <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=68">
-  <link rel="stylesheet" href="assets/css/base.css?v=68">
-  <link rel="stylesheet" href="assets/css/header.css?v=68">
-  <link rel="stylesheet" href="assets/css/services.css?v=68">
-  <link rel="stylesheet" href="assets/css/footer.css?v=68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=69">
+  <link rel="stylesheet" href="assets/css/base.css?v=69">
+  <link rel="stylesheet" href="assets/css/header.css?v=69">
+  <link rel="stylesheet" href="assets/css/services.css?v=69">
+  <link rel="stylesheet" href="assets/css/footer.css?v=69">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,9 +59,9 @@
   }
 }
   </script>
-  <script src="assets/js/header.js?v=68" defer></script>
-  <script src="assets/js/reveal.js?v=68" defer></script>
-  <script src="assets/js/footer.js?v=68" defer></script>
+  <script src="assets/js/header.js?v=69" defer></script>
+  <script src="assets/js/reveal.js?v=69" defer></script>
+  <script src="assets/js/footer.js?v=69" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -85,11 +85,11 @@
       <path d="M2 1h7v7M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.4"/>
     </symbol>
 
-    <!-- Автономная газификация: резервуар → трубопровод → цех -->
+    <!-- Автономная газификация: цистерна → трубопровод → цех -->
     <symbol id="ic-autonomous" viewBox="0 0 64 64">
       <path d="M4 54h56"/>
       <rect x="6" y="30" width="24" height="12" rx="6"/>
-      <path d="M11 42v4h4v-4M21 42v4h4v-4"/>
+      <circle cx="12" cy="46" r="3"/><circle cx="24" cy="46" r="3"/>
       <path d="M38 54V36l7 5v-5l7 5v-5l7 5v13"/>
       <path d="M43 48h4M51 48h4"/>
       <path d="M30 36h4v10h4" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
@@ -116,15 +116,16 @@
       <path d="M4 34h20M40 34h20" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
-    <!-- Приём, хранение и регазификация: резервуар → испаритель → ГРП -->
+    <!-- Приём и регазификация: цистерна → испаритель → ГРП (без хранилища) -->
     <symbol id="ic-regas" viewBox="0 0 64 64">
-      <rect x="6" y="8" width="14" height="44" rx="7"/>
-      <path d="M9 52v4M17 52v4M4 56h56"/>
+      <rect x="2" y="32" width="22" height="14" rx="7"/>
+      <circle cx="8" cy="50" r="3"/><circle cx="18" cy="50" r="3"/>
+      <path d="M4 56h56"/>
       <rect x="28" y="18" width="14" height="34"/>
       <path d="M32 18v34M35 18v34M38 18v34"/>
       <rect x="48" y="38" width="12" height="14"/>
       <path d="M52 38v-4h4v4"/>
-      <path d="M20 44h8M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
+      <path d="M24 40h4M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
     <!-- Перевод котельных: здание котельной с дымовой трубой -->
@@ -209,7 +210,7 @@
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-network"/></svg>
               </a>
               <a class="header__cat-iw-item-s" href="regazifikaciya-spg.html">
-                <span class="p1">Приём, хранение и регазификация СПГ</span>
+                <span class="p1">Приём и регазификация СПГ</span>
                 <svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg>
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-regas"/></svg>
               </a>
@@ -298,7 +299,7 @@
           <a class="menu__list-item" href="avtonomnaya-gazifikaciya.html"><span>Автономная газификация</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="postavki-spg.html"><span>Поставки СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="sistemy-gazosnabzheniya.html"><span>Системы газоснабжения</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
-          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём, хранение и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
+          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="perevod-kotelnyh-na-gaz.html"><span>Перевод котельных на природный газ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="uslugi.html"><span>Все решения по газоснабжению</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
         </div>
@@ -353,7 +354,7 @@
 <p>Наше решение ориентировано на&nbsp;горнодобывающие предприятия, карьеры, транспортные и&nbsp;логистические компании, а&nbsp;также организации, эксплуатирующие тяжёлую грузовую и&nbsp;специальную технику.</p></div></div></section>
     <section class="svc-sec svc-split" aria-labelledby="s2"><h2 class="svc-sec__title" id="s2">Мобильная заправка непосредственно на&nbsp;объекте</h2><div class="svc-text"><p>РУСКРИОТЭК обеспечивает полный комплекс услуг по&nbsp;организации газомоторного снабжения:</p><ul class="svc-list"><li>Поставка сжиженного природного газа.</li><li>Доставка СПГ специализированным криогенным транспортом.</li><li>Размещение <a href="mobilnyj-zapravshhik.html">мобильного заправочного оборудования</a> на&nbsp;территории заказчика.</li><li><a href="zapravka-avtotransporta.html">Заправка</a> карьерной, строительной и&nbsp;магистральной техники.</li><li>Организация регулярного снабжения с&nbsp;учётом графика эксплуатации техники.</li></ul><p>Мобильный формат позволяет организовать заправку непосредственно на&nbsp;производственной площадке, в&nbsp;карьере, на&nbsp;транспортной базе или&nbsp;другом объекте эксплуатации техники.</p></div></section>
     <section class="svc-accent" aria-labelledby="s3"><h2 class="svc-sec__title" id="s3">Заправочная инфраструктура без&nbsp;капитальных вложений</h2><div class="svc-text"><p>Мы&nbsp;предлагаем модель сотрудничества, при&nbsp;которой РУСКРИОТЭК берёт на&nbsp;себя организацию и&nbsp;обеспечение заправочного процесса, включая необходимое оборудование, доставку СПГ и&nbsp;техническое сопровождение.</p>
-<p>Заказчику не&nbsp;требуется самостоятельно приобретать заправочное оборудование, создавать собственную инфраструктуру и&nbsp;организовывать поставки топлива.</p><p class="svc-accent__pay">Клиент оплачивает только фактически полученный объём СПГ.</p><p>Это позволяет перейти на&nbsp;газомоторное топливо без&nbsp;значительных первоначальных инвестиций и&nbsp;сосредоточиться на&nbsp;основной производственной деятельности.</p><a class="svc-accent__btn" href="#zayavka">Оставить заявку <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></section>
+<p>Заказчику не&nbsp;требуется самостоятельно приобретать заправочное оборудование, создавать собственную инфраструктуру и&nbsp;организовывать поставки топлива.</p><p>Помимо оборудования, заправку выполняет персонал РУСКРИОТЭК, а&nbsp;не&nbsp;заказчика: обученные и&nbsp;аттестованные специалисты, имеющие все необходимые разрешения и&nbsp;допуски для&nbsp;работы с&nbsp;СПГ.</p><p class="svc-accent__pay">Клиент оплачивает только фактически полученный объём СПГ.</p><p>Это позволяет перейти на&nbsp;газомоторное топливо без&nbsp;значительных первоначальных инвестиций и&nbsp;сосредоточиться на&nbsp;основной производственной деятельности.</p><a class="svc-accent__btn" href="#zayavka">Оставить заявку <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></section>
     <section class="svc-sec svc-checks" aria-labelledby="s4"><h2 class="svc-sec__title" id="s4">Экономическая эффективность газомоторного топлива</h2><div class="svc-text"><p>Использование СПГ в&nbsp;качестве моторного топлива открывает возможности для&nbsp;оптимизации эксплуатационных расходов предприятий, особенно при&nbsp;интенсивной работе тяжёлой техники и&nbsp;больших объёмах потребления топлива.</p>
 <p>Переход на&nbsp;СПГ позволяет:</p></div><ul class="svc-checks__list"><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Снизить расходы на&nbsp;топливо при&nbsp;благоприятной экономике эксплуатации.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Сократить зависимость от&nbsp;дизельного топлива.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Оптимизировать затраты на&nbsp;снабжение автопарка.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Организовать централизованное топливное обеспечение техники.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Снизить выбросы ряда загрязняющих веществ по&nbsp;сравнению с&nbsp;дизельными двигателями.</span></li></ul></section>
     <section class="svc-sec svc-media" aria-labelledby="s5"><div class="svc-media__img"><picture><source type="image/avif" srcset="assets/img/services/page/gazomotornoe-toplivo-truck-600.avif 600w, assets/img/services/page/gazomotornoe-toplivo-truck-1200.avif 1200w" sizes="(max-width: 1023.98px) 100vw, 48vw"><img src="assets/img/services/page/gazomotornoe-toplivo-truck-1200.webp" srcset="assets/img/services/page/gazomotornoe-toplivo-truck-600.webp 600w, assets/img/services/page/gazomotornoe-toplivo-truck-1200.webp 1200w" sizes="(max-width: 1023.98px) 100vw, 48vw" alt="Визуализация: карьерный самосвал с&nbsp;криогенным топливным баком СПГ" width="1200" height="691" loading="lazy" decoding="async"></picture></div><div class="svc-media__body"><h2 class="svc-sec__title" id="s5">Решения для&nbsp;тяжёлой техники</h2><div class="svc-text"><p>Мы&nbsp;ориентируемся на&nbsp;предприятия, эксплуатирующие:</p><ul class="svc-list"><li>Карьерные самосвалы и&nbsp;горнодобывающую технику.</li><li>Магистральные седельные тягачи и&nbsp;грузовые автомобили.</li><li>Строительную и&nbsp;специальную технику.</li><li>Тяжёлый коммерческий транспорт.</li></ul><p>РУСКРИОТЭК разрабатывает индивидуальную модель газомоторного снабжения с&nbsp;учётом численности автопарка, интенсивности эксплуатации, суточного потребления топлива и&nbsp;расположения объекта.</p></div></div></section>
@@ -442,7 +443,7 @@
           <li><a href="avtonomnaya-gazifikaciya.html">Автономная газификация</a></li>
           <li><a href="postavki-spg.html">Поставки СПГ</a></li>
           <li><a href="sistemy-gazosnabzheniya.html">Системы газоснабжения</a></li>
-          <li><a href="regazifikaciya-spg.html">Приём, хранение и&nbsp;регазификация СПГ</a></li>
+          <li><a href="regazifikaciya-spg.html">Приём и&nbsp;регазификация СПГ</a></li>
           <li><a href="perevod-kotelnyh-na-gaz.html">Перевод котельных на&nbsp;природный газ</a></li>
         </ul>
       </div>

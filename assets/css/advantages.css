@@ -393,3 +393,13 @@ html:not(.js) .deco-flow {
   .advantages__item_wide { grid-column: span 2; aspect-ratio: auto; }
   .advantages__item_wide .adv-card { min-height: 280px; }
 }
+
+/* Текст заказчика в блоке «Без капитальных затрат» крупнее: блок на десктопе был пустоват */
+@media (min-width: 1024px) {
+  .offer { gap: calc(var(--px) * 120); }
+  .offer__text {
+    font-size: calc(var(--px) * 24);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+}

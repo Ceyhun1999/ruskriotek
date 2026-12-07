@@ -14,10 +14,10 @@
   <meta property="og:description" content="Частые вопросы о поставках СПГ, автономной газификации и газомоторном топливе.">
   <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=68">
-  <link rel="stylesheet" href="assets/css/base.css?v=68">
-  <link rel="stylesheet" href="assets/css/header.css?v=68">
-  <link rel="stylesheet" href="assets/css/footer.css?v=68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=69">
+  <link rel="stylesheet" href="assets/css/base.css?v=69">
+  <link rel="stylesheet" href="assets/css/header.css?v=69">
+  <link rel="stylesheet" href="assets/css/footer.css?v=69">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
       "name": "Нужно ли вкладываться в строительство газовой инфраструктуры?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Мы создаём газовую инфраструктуру предприятия без значительных первоначальных капитальных вложений со стороны заказчика — в рамках долгосрочного договора."
+        "text": "Мы создаём газовую инфраструктуру предприятия без значительных первоначальных капитальных вложений со стороны заказчика — в рамках долгосрочного договора. Помимо оборудования, на объекте работает персонал РУСКРИОТЭК, а не заказчика: обученные и аттестованные специалисты со всеми разрешениями и допусками для работы с СПГ. Заказчик платит только за фактически потреблённый газ."
       }
     },
     {
@@ -62,7 +62,7 @@
       "name": "Что входит в полный цикл газоснабжения?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Поставка сжиженного природного газа, его транспортировка, хранение и регазификация, а также создание газовой инфраструктуры на территории предприятия — от точки приёма газа до потребителей."
+        "text": "Поставка сжиженного природного газа, его транспортировка и регазификация, а также создание газовой инфраструктуры на территории предприятия — от точки приёма газа до потребителей."
       }
     },
     {
@@ -70,7 +70,7 @@
       "name": "Что такое регазификация и зачем она нужна?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Регазификация — перевод СПГ из жидкого состояния обратно в газообразное. Комплексы приёма, хранения и регазификации (СПХР) принимают сжиженный газ, хранят его и подают потребителю в виде обычного природного газа."
+        "text": "Регазификация — перевод СПГ из жидкого состояния обратно в газообразное. Мы подаём газ потребителю напрямую из криогенной цистерны через регазификатор, без стационарных хранилищ."
       }
     },
     {
@@ -102,7 +102,7 @@
       "name": "Кто работает с СПГ и оборудованием на объекте?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Весь персонал РУСКРИОТЭК обучен и официально аттестован для работы с СПГ."
+        "text": "На объекте работает персонал РУСКРИОТЭК, а не заказчика: обученные и аттестованные специалисты, имеющие все необходимые разрешения и допуски для работы с СПГ."
       }
     },
     {
@@ -116,9 +116,9 @@
   ]
 }
   </script>
-  <script src="assets/js/header.js?v=68" defer></script>
-  <script src="assets/js/reveal.js?v=68" defer></script>
-  <script src="assets/js/footer.js?v=68" defer></script>
+  <script src="assets/js/header.js?v=69" defer></script>
+  <script src="assets/js/reveal.js?v=69" defer></script>
+  <script src="assets/js/footer.js?v=69" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -142,11 +142,11 @@
       <path d="M2 1h7v7M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.4"/>
     </symbol>
 
-    <!-- Автономная газификация: резервуар → трубопровод → цех -->
+    <!-- Автономная газификация: цистерна → трубопровод → цех -->
     <symbol id="ic-autonomous" viewBox="0 0 64 64">
       <path d="M4 54h56"/>
       <rect x="6" y="30" width="24" height="12" rx="6"/>
-      <path d="M11 42v4h4v-4M21 42v4h4v-4"/>
+      <circle cx="12" cy="46" r="3"/><circle cx="24" cy="46" r="3"/>
       <path d="M38 54V36l7 5v-5l7 5v-5l7 5v13"/>
       <path d="M43 48h4M51 48h4"/>
       <path d="M30 36h4v10h4" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
@@ -173,15 +173,16 @@
       <path d="M4 34h20M40 34h20" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
-    <!-- Приём, хранение и регазификация: резервуар → испаритель → ГРП -->
+    <!-- Приём и регазификация: цистерна → испаритель → ГРП (без хранилища) -->
     <symbol id="ic-regas" viewBox="0 0 64 64">
-      <rect x="6" y="8" width="14" height="44" rx="7"/>
-      <path d="M9 52v4M17 52v4M4 56h56"/>
+      <rect x="2" y="32" width="22" height="14" rx="7"/>
+      <circle cx="8" cy="50" r="3"/><circle cx="18" cy="50" r="3"/>
+      <path d="M4 56h56"/>
       <rect x="28" y="18" width="14" height="34"/>
       <path d="M32 18v34M35 18v34M38 18v34"/>
       <rect x="48" y="38" width="12" height="14"/>
       <path d="M52 38v-4h4v4"/>
-      <path d="M20 44h8M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
+      <path d="M24 40h4M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
     <!-- Перевод котельных: здание котельной с дымовой трубой -->
@@ -266,7 +267,7 @@
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-network"/></svg>
               </a>
               <a class="header__cat-iw-item-s" href="regazifikaciya-spg.html">
-                <span class="p1">Приём, хранение и регазификация СПГ</span>
+                <span class="p1">Приём и регазификация СПГ</span>
                 <svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg>
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-regas"/></svg>
               </a>
@@ -355,7 +356,7 @@
           <a class="menu__list-item" href="avtonomnaya-gazifikaciya.html"><span>Автономная газификация</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="postavki-spg.html"><span>Поставки СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="sistemy-gazosnabzheniya.html"><span>Системы газоснабжения</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
-          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём, хранение и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
+          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="perevod-kotelnyh-na-gaz.html"><span>Перевод котельных на природный газ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="uslugi.html"><span>Все решения по газоснабжению</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
         </div>
@@ -428,7 +429,7 @@
             </button>
           </h2>
           <div class="faq-item__body" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
-            <div class="faq-item__text"><p>Мы создаём газовую инфраструктуру предприятия без значительных первоначальных капитальных вложений со стороны заказчика — в рамках долгосрочного договора.</p></div>
+            <div class="faq-item__text"><p>Мы создаём газовую инфраструктуру предприятия без значительных первоначальных капитальных вложений со стороны заказчика — в рамках долгосрочного договора. Помимо оборудования, на объекте работает персонал РУСКРИОТЭК, а не заказчика: обученные и аттестованные специалисты со всеми разрешениями и допусками для работы с СПГ. Заказчик платит только за фактически потреблённый газ.</p></div>
           </div>
         </li>
         <li class="faq-item" data-faq-item>
@@ -439,7 +440,7 @@
             </button>
           </h2>
           <div class="faq-item__body" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
-            <div class="faq-item__text"><p>Поставка сжиженного природного газа, его транспортировка, хранение и регазификация, а также создание газовой инфраструктуры на территории предприятия — от точки приёма газа до потребителей.</p></div>
+            <div class="faq-item__text"><p>Поставка сжиженного природного газа, его транспортировка и регазификация, а также создание газовой инфраструктуры на территории предприятия — от точки приёма газа до потребителей.</p></div>
           </div>
         </li>
         <li class="faq-item" data-faq-item>
@@ -450,7 +451,7 @@
             </button>
           </h2>
           <div class="faq-item__body" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
-            <div class="faq-item__text"><p>Регазификация — перевод СПГ из жидкого состояния обратно в газообразное. Комплексы приёма, хранения и регазификации (СПХР) принимают сжиженный газ, хранят его и подают потребителю в виде обычного природного газа.</p></div>
+            <div class="faq-item__text"><p>Регазификация — перевод СПГ из жидкого состояния обратно в газообразное. Мы подаём газ потребителю напрямую из криогенной цистерны через регазификатор, без стационарных хранилищ.</p></div>
           </div>
         </li>
         <li class="faq-item" data-faq-item>
@@ -494,7 +495,7 @@
             </button>
           </h2>
           <div class="faq-item__body" id="faq-a10" role="region" aria-labelledby="faq-q10" hidden>
-            <div class="faq-item__text"><p>Весь персонал РУСКРИОТЭК обучен и&nbsp;официально аттестован для&nbsp;работы с&nbsp;СПГ.</p></div>
+            <div class="faq-item__text"><p>На&nbsp;объекте работает персонал РУСКРИОТЭК, а&nbsp;не&nbsp;заказчика: обученные и&nbsp;аттестованные специалисты, имеющие все необходимые разрешения и&nbsp;допуски для&nbsp;работы с&nbsp;СПГ.</p></div>
           </div>
         </li>
         <li class="faq-item" data-faq-item>
@@ -592,7 +593,7 @@
           <li><a href="avtonomnaya-gazifikaciya.html">Автономная газификация</a></li>
           <li><a href="postavki-spg.html">Поставки СПГ</a></li>
           <li><a href="sistemy-gazosnabzheniya.html">Системы газоснабжения</a></li>
-          <li><a href="regazifikaciya-spg.html">Приём, хранение и&nbsp;регазификация СПГ</a></li>
+          <li><a href="regazifikaciya-spg.html">Приём и&nbsp;регазификация СПГ</a></li>
           <li><a href="perevod-kotelnyh-na-gaz.html">Перевод котельных на&nbsp;природный газ</a></li>
         </ul>
       </div>

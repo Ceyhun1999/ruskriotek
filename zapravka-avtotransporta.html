@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Заправка грузового транспорта СПГ — РУСКРИОТЭК</title>
-  <meta name="description" content="Заправка грузового и коммерческого транспорта сжиженным природным газом на территории заказчика: доставка СПГ, заправочное оборудование и регулярное снабжение по графику автопарка.">
+  <meta name="description" content="Организация заправочной инфраструктуры с последующей заправкой грузового и коммерческого транспорта сжиженным природным газом на объекте заказчика: доставка СПГ, заправочное оборудование и заправка персоналом РУСКРИОТЭК.">
   <meta name="theme-color" content="#e8ebec">
   <!-- TODO домен: canonical, og:url, og:image — после утверждения домена -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="РУСКРИОТЭК">
   <meta property="og:title" content="Заправка автотранспорта — РУСКРИОТЭК">
-  <meta property="og:description" content="Заправка грузового и коммерческого транспорта сжиженным природным газом на территории заказчика: доставка СПГ, заправочное оборудование и регулярное снабжение по графику автопарка.">
+  <meta property="og:description" content="Организация заправочной инфраструктуры с последующей заправкой грузового и коммерческого транспорта сжиженным природным газом на объекте заказчика: доставка СПГ, заправочное оборудование и заправка персоналом РУСКРИОТЭК.">
   <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=68">
-  <link rel="stylesheet" href="assets/css/base.css?v=68">
-  <link rel="stylesheet" href="assets/css/header.css?v=68">
-  <link rel="stylesheet" href="assets/css/services.css?v=68">
-  <link rel="stylesheet" href="assets/css/footer.css?v=68">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=69">
+  <link rel="stylesheet" href="assets/css/base.css?v=69">
+  <link rel="stylesheet" href="assets/css/header.css?v=69">
+  <link rel="stylesheet" href="assets/css/services.css?v=69">
+  <link rel="stylesheet" href="assets/css/footer.css?v=69">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,7 +51,7 @@
   "name": "Заправка автотранспорта",
   "serviceType": "Заправка автотранспорта",
   "category": "Газомоторное топливо",
-  "description": "Заправка грузового и коммерческого транспорта сжиженным природным газом на территории заказчика: доставка СПГ, заправочное оборудование и регулярное снабжение по графику автопарка.",
+  "description": "Организация заправочной инфраструктуры с последующей заправкой грузового и коммерческого транспорта сжиженным природным газом на объекте заказчика: доставка СПГ, заправочное оборудование и заправка персоналом РУСКРИОТЭК.",
   "areaServed": "RU",
   "provider": {
     "@type": "Organization",
@@ -59,9 +59,9 @@
   }
 }
   </script>
-  <script src="assets/js/header.js?v=68" defer></script>
-  <script src="assets/js/reveal.js?v=68" defer></script>
-  <script src="assets/js/footer.js?v=68" defer></script>
+  <script src="assets/js/header.js?v=69" defer></script>
+  <script src="assets/js/reveal.js?v=69" defer></script>
+  <script src="assets/js/footer.js?v=69" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -85,11 +85,11 @@
       <path d="M2 1h7v7M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.4"/>
     </symbol>
 
-    <!-- Автономная газификация: резервуар → трубопровод → цех -->
+    <!-- Автономная газификация: цистерна → трубопровод → цех -->
     <symbol id="ic-autonomous" viewBox="0 0 64 64">
       <path d="M4 54h56"/>
       <rect x="6" y="30" width="24" height="12" rx="6"/>
-      <path d="M11 42v4h4v-4M21 42v4h4v-4"/>
+      <circle cx="12" cy="46" r="3"/><circle cx="24" cy="46" r="3"/>
       <path d="M38 54V36l7 5v-5l7 5v-5l7 5v13"/>
       <path d="M43 48h4M51 48h4"/>
       <path d="M30 36h4v10h4" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
@@ -116,15 +116,16 @@
       <path d="M4 34h20M40 34h20" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
-    <!-- Приём, хранение и регазификация: резервуар → испаритель → ГРП -->
+    <!-- Приём и регазификация: цистерна → испаритель → ГРП (без хранилища) -->
     <symbol id="ic-regas" viewBox="0 0 64 64">
-      <rect x="6" y="8" width="14" height="44" rx="7"/>
-      <path d="M9 52v4M17 52v4M4 56h56"/>
+      <rect x="2" y="32" width="22" height="14" rx="7"/>
+      <circle cx="8" cy="50" r="3"/><circle cx="18" cy="50" r="3"/>
+      <path d="M4 56h56"/>
       <rect x="28" y="18" width="14" height="34"/>
       <path d="M32 18v34M35 18v34M38 18v34"/>
       <rect x="48" y="38" width="12" height="14"/>
       <path d="M52 38v-4h4v4"/>
-      <path d="M20 44h8M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
+      <path d="M24 40h4M42 22h12v12" style="stroke:var(--flow-c)" stroke-dasharray="3 2"/>
     </symbol>
 
     <!-- Перевод котельных: здание котельной с дымовой трубой -->
@@ -209,7 +210,7 @@
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-network"/></svg>
               </a>
               <a class="header__cat-iw-item-s" href="regazifikaciya-spg.html">
-                <span class="p1">Приём, хранение и регазификация СПГ</span>
+                <span class="p1">Приём и регазификация СПГ</span>
                 <svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg>
                 <svg class="eng-icon" aria-hidden="true"><use href="#ic-regas"/></svg>
               </a>
@@ -298,7 +299,7 @@
           <a class="menu__list-item" href="avtonomnaya-gazifikaciya.html"><span>Автономная газификация</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="postavki-spg.html"><span>Поставки СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="sistemy-gazosnabzheniya.html"><span>Системы газоснабжения</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
-          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём, хранение и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
+          <a class="menu__list-item" href="regazifikaciya-spg.html"><span>Приём и регазификация СПГ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="perevod-kotelnyh-na-gaz.html"><span>Перевод котельных на природный газ</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
           <a class="menu__list-item" href="uslugi.html"><span>Все решения по газоснабжению</span><svg class="i-chevrons" aria-hidden="true"><use href="#i-chevrons"/></svg></a>
         </div>
@@ -350,13 +351,13 @@
     </section>
 
     <div class="svc">
-    <section class="svc-intro" aria-label="Описание услуги"><div class="svc-intro__body"><p class="svc-intro__lead">РУСКРИОТЭК организует заправку грузового и&nbsp;коммерческого транспорта сжиженным природным газом.</p><div class="svc-text"><p>Решение рассчитано на&nbsp;транспортные и&nbsp;логистические компании, автопарки и&nbsp;предприятия, эксплуатирующие тяжёлую грузовую технику.</p>
+    <section class="svc-intro" aria-label="Описание услуги"><div class="svc-intro__body"><p class="svc-intro__lead">Организация заправочной инфраструктуры с&nbsp;последующей заправкой техники непосредственно на&nbsp;объекте заказчика.</p><div class="svc-text"><p>Решение рассчитано на&nbsp;компании, эксплуатирующие технику на&nbsp;СПГ: транспортные и&nbsp;логистические компании, карьеры, строительные и&nbsp;производственные площадки.</p>
 <p>Заправка организуется там, где работает транспорт: на&nbsp;транспортной базе, производственной площадке или&nbsp;другом объекте заказчика&nbsp;— без&nbsp;строительства собственной заправочной станции.</p></div></div></section>
     <section class="svc-sec svc-steps" aria-labelledby="s2"><div class="svc-steps__head"><h2 class="svc-sec__title" id="s2">Как&nbsp;устроена заправка</h2><div class="svc-text"><p>Мы&nbsp;выстраиваем процесс под&nbsp;график работы автопарка:</p></div></div><ol class="svc-steps__list"><li class="svc-steps__item"><p>Доставка СПГ на&nbsp;объект специализированным криогенным транспортом.</p></li><li class="svc-steps__item"><p>Размещение заправочного оборудования на&nbsp;территории заказчика.</p></li><li class="svc-steps__item"><p>Заправка транспорта сжиженным природным газом.</p></li><li class="svc-steps__item"><p>Учёт отпущенного топлива: клиент оплачивает только фактически полученный объём СПГ.</p></li><li class="svc-steps__item"><p>Регулярное снабжение с&nbsp;учётом графика эксплуатации техники.</p></li></ol></section>
     <section class="svc-sec svc-checks" aria-labelledby="s3"><h2 class="svc-sec__title" id="s3">Какой транспорт заправляем</h2><ul class="svc-checks__list"><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Магистральные седельные тягачи и&nbsp;грузовые автомобили.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Тяжёлый коммерческий транспорт.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Строительная и&nbsp;специальная техника.</span></li><li class="svc-checks__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 9 18 21 6"/></svg><span>Карьерные самосвалы и&nbsp;горнодобывающая техника.</span></li></ul></section>
     <section class="svc-sec svc-split" aria-labelledby="s4"><h2 class="svc-sec__title" id="s4">Заправка на&nbsp;своей площадке</h2><div class="svc-text"><p>Заказчику не&nbsp;требуется самостоятельно приобретать заправочное оборудование, создавать собственную инфраструктуру и&nbsp;организовывать поставки топлива.</p>
 <p>Транспорт заправляется на&nbsp;месте, без&nbsp;отдельных рейсов к&nbsp;стационарной заправочной станции. Если техника работает на&nbsp;нескольких площадках, удобен <a href="mobilnyj-zapravshhik.html">мобильный заправщик</a>.</p></div></section>
-    <section class="svc-accent" aria-labelledby="s5"><h2 class="svc-sec__title" id="s5">Оплата по&nbsp;факту</h2><div class="svc-text"><p>Организацию заправочного процесса, оборудование, доставку СПГ и&nbsp;техническое сопровождение берёт на&nbsp;себя РУСКРИОТЭК.</p><p class="svc-accent__pay">Клиент оплачивает только фактически полученный объём СПГ.</p><a class="svc-accent__btn" href="#zayavka">Оставить заявку <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></section>
+    <section class="svc-accent" aria-labelledby="s5"><h2 class="svc-sec__title" id="s5">Оплата по&nbsp;факту</h2><div class="svc-text"><p>Организацию заправочного процесса, оборудование, доставку СПГ и&nbsp;техническое сопровождение берёт на&nbsp;себя РУСКРИОТЭК.</p><p>Помимо оборудования, заправку выполняет персонал РУСКРИОТЭК, а&nbsp;не&nbsp;заказчика: обученные и&nbsp;аттестованные специалисты, имеющие все необходимые разрешения и&nbsp;допуски для&nbsp;работы с&nbsp;СПГ.</p><p class="svc-accent__pay">Клиент оплачивает только фактически полученный объём СПГ.</p><a class="svc-accent__btn" href="#zayavka">Оставить заявку <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></section>
     <section class="svc-more" aria-labelledby="more-title"><h2 class="svc-more__title" id="more-title" data-split>Смотрите также</h2><ul class="svc-more__list"><li><a class="svc-more__link" href="gazomotornoe-toplivo.html"><div class="svc-more__media"><picture><source type="image/avif" srcset="assets/img/services/gazomotornoe-toplivo-450.avif 450w, assets/img/services/gazomotornoe-toplivo.avif 900w" sizes="(max-width: 1023.98px) 300px, 31vw"><img src="assets/img/services/gazomotornoe-toplivo.webp" srcset="assets/img/services/gazomotornoe-toplivo-450.webp 450w, assets/img/services/gazomotornoe-toplivo.webp 900w" sizes="(max-width: 1023.98px) 300px, 31vw" alt="" width="900" height="518" loading="lazy" decoding="async"></picture></div><h3 class="svc-more__name">Газомоторное топливо</h3></a></li><li><a class="svc-more__link" href="mobilnyj-zapravshhik.html"><div class="svc-more__media"><picture><source type="image/avif" srcset="assets/img/services/mobilnyj-zapravshhik-450.avif 450w, assets/img/services/mobilnyj-zapravshhik.avif 900w" sizes="(max-width: 1023.98px) 300px, 31vw"><img src="assets/img/services/mobilnyj-zapravshhik.webp" srcset="assets/img/services/mobilnyj-zapravshhik-450.webp 450w, assets/img/services/mobilnyj-zapravshhik.webp 900w" sizes="(max-width: 1023.98px) 300px, 31vw" alt="" width="900" height="518" loading="lazy" decoding="async"></picture></div><h3 class="svc-more__name">Мобильный заправщик</h3></a></li><li><a class="svc-more__link" href="perevod-tehniki-na-spg.html"><div class="svc-more__media"><picture><source type="image/avif" srcset="assets/img/services/perevod-tehniki-450.avif 450w, assets/img/services/perevod-tehniki.avif 900w" sizes="(max-width: 1023.98px) 300px, 31vw"><img src="assets/img/services/perevod-tehniki.webp" srcset="assets/img/services/perevod-tehniki-450.webp 450w, assets/img/services/perevod-tehniki.webp 900w" sizes="(max-width: 1023.98px) 300px, 31vw" alt="" width="900" height="518" loading="lazy" decoding="async"></picture></div><h3 class="svc-more__name">Перевод техники на&nbsp;СПГ</h3></a></li></ul></section>
     </div>
 
@@ -441,7 +442,7 @@
           <li><a href="avtonomnaya-gazifikaciya.html">Автономная газификация</a></li>
           <li><a href="postavki-spg.html">Поставки СПГ</a></li>
           <li><a href="sistemy-gazosnabzheniya.html">Системы газоснабжения</a></li>
-          <li><a href="regazifikaciya-spg.html">Приём, хранение и&nbsp;регазификация СПГ</a></li>
+          <li><a href="regazifikaciya-spg.html">Приём и&nbsp;регазификация СПГ</a></li>
           <li><a href="perevod-kotelnyh-na-gaz.html">Перевод котельных на&nbsp;природный газ</a></li>
         </ul>
       </div>
