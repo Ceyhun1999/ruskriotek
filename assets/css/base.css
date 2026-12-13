@@ -253,6 +253,8 @@ html:not(.js) [data-reveal-slide] {
 
 @media (max-width: 767.98px) {
   .page-top__title { font-size: min(40px, 8.4vw); padding-bottom: 20px; }
+  /* длинное слово «автогазозаправщик» (11,4 em) должно влезать в 320–375px */
+  .page-top__title_long { font-size: min(40px, 7.4vw); }
   .breadcrumbs { margin-bottom: 20px; }
   .breadcrumbs__item { font-size: 11px; }
   .page-top__media { margin-top: 20px; aspect-ratio: 16 / 9; }
